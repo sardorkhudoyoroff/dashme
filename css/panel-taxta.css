@@ -1,0 +1,185 @@
+/* Panel ko‘rinishi “Taxta”: yorug‘ fon, yumaloq kataklar, odatlar shaxmat donasi bo‘lib o‘sadi */
+/* Hamma rang shu ikki to‘plamda. Qaysi biri ishlashini js/rejim.js belgilaydi */
+:root {
+  --r: 28px; --yon: 22px;
+  --zamin: #e3cda9;                                   /* sahifa foni */
+  --karta: #fdf7ec; --yozuv: #14070a; --yozuv-2: #573a34;
+  --chiziq-k: #e0caa6; --maydon-k: #f3e6cf; --maydon-h: #e6d3b1; --hoshiya: #8a6a45;
+  --tim: #14070a; --tim-2: #c9bdb4; --tim-chiziq: #43282c;   /* to‘q kartalar */
+  --toq: #14070a; --toq-m: #fff;                      /* to‘q tugmalar */
+  --tanlangan: #14070a; --tanlangan-m: #fff;          /* yoniq turgan tugma */
+  --otgan: #ead8b8; --otdi: #a30520; --ulush: #c40525; --ulush-iz: #f0d9c0;
+  --odat-a: #ecd9bc; --odat-a-m: #14070a; --odat-a-2: #573a34; --odat-b: #35191e; --odat-bor: #a30520;
+  --kun-a: #efdfc3; --kun-b: #e6d3b1; --kun-0: #f6c9b6; --kun-1: #b30322;
+}
+:root[data-rejim="tun"] {
+  --qizil-sahn: #b00422;
+  --zamin: #0e0607;
+  --karta: #1f1114; --yozuv: #f7ecdc; --yozuv-2: #c6b2a8;
+  --chiziq-k: #3d262a; --maydon-k: #301b1f; --maydon-h: #432a2e; --hoshiya: #9a7a6c;
+  --tim: #1f1114; --tim-2: #c6b2a8; --tim-chiziq: #3d262a;
+  --toq: #432a2e; --toq-m: #f7ecdc;
+  --tanlangan: #ecd9bc; --tanlangan-m: #14070a;
+  --otgan: #301b1f; --otdi: #ff8f98; --ulush: #e1072c; --ulush-iz: #3d1a20;
+  --odat-a: #432a2e; --odat-a-m: #f7ecdc; --odat-a-2: #cfbcb1; --odat-b: #2b171b; --odat-bor: #8c0a1f;
+  --kun-a: #2c181c; --kun-b: #3a2125; --kun-0: #5c1a27; --kun-1: #f0203f;
+}
+html { background: var(--zamin); scrollbar-color: var(--hoshiya) var(--zamin); }
+body { background: var(--zamin); color: var(--yozuv); }
+h2, .varaq h2 { font: 600 1.5rem/44px var(--shrift); letter-spacing: -.01em; text-transform: none; }
+.varaq { background: none; padding: 0; }
+.varaq h3 { margin-top: 0; font-size: 1.125rem; }
+
+/* Kataklar */
+#vazifalar, .o-tarix, #m-forma, #m-ulush-quti, #m-royxat-quti { --fon: var(--karta); --matn: var(--yozuv); --matn-2: var(--yozuv-2); --chiziq: var(--chiziq-k); --maydon: var(--maydon-k); }
+.o-bosh, .m-tahlil { --fon: var(--tim); --matn: #fff; --matn-2: var(--tim-2); --chiziq: var(--tim-chiziq); }
+#vazifalar, .o-bosh, .o-tarix, .m-bosh, #m-forma, .m-tahlil, #m-ulush-quti, #m-royxat-quti { padding: 20px var(--yon) 22px; border-radius: var(--r); background: var(--fon); color: var(--matn); }
+#odatlar, #moliya, .m-asos { display: flex; flex-direction: column; gap: 12px; }
+#odatlar .o-tarix { flex: 1; }
+#m-royxat-quti { flex: 1; }
+
+.tepa { background: none; color: var(--yozuv); --matn: var(--yozuv); --maydon: var(--karta); }
+/* Sana katakda turgani uchun tepada kun holati asosiy yozuv bo‘ladi */
+.tepa h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#kun-holati { text-wrap: balance; font-weight: 600; font-size: 1.375rem; line-height: 1.25; letter-spacing: -.01em; color: var(--yozuv); }
+.tepa .chiziqli { background: var(--toq); border-color: var(--toq); color: var(--toq-m); }
+.tepa .chiziqli:hover { background: var(--qizil-sahn); border-color: var(--qizil-sahn); color: #fff; }
+
+.rejim-tugma { background: var(--karta); }
+.tepa .rejim-tugma:hover { background: var(--toq); color: var(--toq-m); }
+
+.korsat { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.k { position: relative; min-height: 188px; padding: 18px var(--yon); border-radius: var(--r); overflow: hidden; }
+.k-sana { display: flex; flex-direction: column; background: var(--qizil-sahn); color: #fff; }
+.k-sana b { font: 700 6.5rem/.95 var(--poster); letter-spacing: -.02em; margin-top: -4px; }
+.k-sana span { margin-top: auto; font-weight: 600; font-size: 1.125rem; line-height: 1.3; }
+.k-sana small { font-size: .9375rem; color: #ffe6d6; }
+.k-halqa { display: grid; place-items: center; background: var(--tim); color: #fff; }
+.k-halqa svg { grid-area: 1 / 1; width: min(152px, 100%); transform: rotate(-90deg); }
+.k-halqa circle { fill: none; stroke-width: 13; }
+.k-halqa .iz { stroke: #4a1420; }
+.k-halqa .yoy { stroke: var(--qizil); stroke-dasharray: calc(var(--bajar) * 1px) 200; transition: stroke-dasharray .35s ease-out; }
+.k-halqa p { grid-area: 1 / 1; display: grid; justify-items: center; }
+.k-halqa b { font: 700 2.25rem/1.1 var(--poster); }
+.k-halqa span { width: 76px; text-align: center; font-size: .8125rem; line-height: 1.2; color: var(--tim-2); }
+
+/* Vazifalar */
+.varaq input[type="text"] { border-radius: 16px; border-color: transparent; }
+.qoshish .kvadrat { border-radius: 16px; }
+.belgila::before { border-radius: 10px; border-color: var(--hoshiya); }
+.belgila:hover::before { background: var(--maydon-k); }
+.ish-matn .vaqt { display: inline-block; margin-right: 4px; padding: 1px 8px; border-radius: 8px; background: var(--toq); color: var(--toq-m); font-size: .9375rem; line-height: 1.5; }
+.otdi .vaqt { background: var(--qizil-sahn); color: #fff; }
+.bajarilgan .vaqt { background: var(--otgan); color: var(--yozuv-2); }
+.joy b { color: var(--hoshiya); }
+.summa small { margin-left: -10px; }
+.ishlar li:last-child { border-bottom: 0; }
+.varaq #v-navbat-quti h3 { margin-top: 18px; }
+
+/* Odatlar: 2 ustunli shaxmat taxtasi */
+.o-bosh { padding: 16px 0 0; overflow: hidden; }
+.o-bosh .sar-qator { padding: 0 var(--yon); }
+#odatlar h2 { color: #fff; }
+.odat-toplam { gap: 0; }
+.odat { position: relative; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 0; min-height: 150px; padding: 16px 18px; border: 0; background: var(--odat-b); color: #fff; --teshik: var(--odat-b); }
+.odat:nth-child(4n+1), .odat:nth-child(4n) { background: var(--odat-a); color: var(--odat-a-m); --teshik: var(--odat-a); }
+.odat:nth-child(4n+1) small, .odat:nth-child(4n) small { color: var(--odat-a-2); }
+.odat:hover { box-shadow: inset 0 0 0 3px var(--qizil); }
+.odat .dona { position: absolute; display: block; right: 10px; top: 10px; width: 84px; fill: currentColor; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
+.odat:hover .dona { transform: translateY(-4px); }
+.odat .quti { position: absolute; left: 16px; top: 16px; border-radius: 50%; border-color: currentColor; }
+.odat span:last-child { font-size: 1.25rem; }
+.odat .keyingi { display: block; font-size: .8125rem; }
+.odat[aria-pressed="true"] { background: var(--qizil-sahn); color: #fff; --teshik: var(--qizil-sahn); }
+.odat[aria-pressed="true"] .quti { background: #fff; border-color: #fff; color: var(--qizil-sahn); }
+.odat[aria-pressed="true"] small { color: #ffe6d6; }
+/* Yonma-yon turgan belgilangan kataklar ham taxtadek ajralib turadi */
+.odat[aria-pressed="true"]:nth-child(4n+2), .odat[aria-pressed="true"]:nth-child(4n+3) { background: var(--odat-bor); --teshik: var(--odat-bor); }
+
+.taxta { margin-top: 0; gap: 4px; max-width: 440px; }
+.kun, .kun.och { border-radius: 7px; background: var(--kun-a); }
+.kun.och { background: var(--kun-b); }
+.kun[data-u] { background: color-mix(in srgb, var(--kun-1) calc(var(--u) * 100%), var(--kun-0)); }
+.kun:hover { box-shadow: inset 0 0 0 2px var(--yozuv); }
+.kun[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--yozuv); }
+.kun.bugungi::after { border-radius: 50%; background: var(--yozuv); }
+.kun[data-u].bugungi::after { background: #fff; }
+.kun:focus-visible { outline-color: var(--yozuv); }
+.kelgusi { box-shadow: inset 0 0 0 1px var(--kun-b); border-radius: 7px; }
+
+/* Moliya */
+.m-bosh { padding-bottom: 24px; }
+.qoldiq .summa { font-size: 3.75rem; line-height: 1.1; }
+#m-forma { margin: 0; }
+.tur { padding: 4px; border-radius: 16px; background: var(--maydon-k); }
+.tur span { min-height: 42px; border-radius: 12px; }
+.tur input:hover + span { background: var(--maydon-h); }
+.tur input:checked + span { background: var(--tanlangan); color: var(--tanlangan-m); }
+.tur input:focus-visible + span { outline-color: var(--yozuv); }
+.summa-kirit { gap: 8px; margin-top: 8px; }
+.summa-kirit input[type="text"] { border-color: transparent; }
+.summa-kirit .tugma { border-radius: 16px; background: var(--maydon-k); color: var(--yozuv); }
+.summa-kirit .tugma:hover { background: var(--toq); color: var(--toq-m); }
+#m-yordam.xato { color: var(--otdi); }
+.turkumlar .tugma { background: var(--toq); color: var(--toq-m); }
+.turkumlar .tugma:hover { background: var(--qizil-sahn); color: #fff; }
+.jami { margin-top: 0; padding-top: 0; border: 0; }
+.jami dd { font-size: 1.5rem; }
+.m-tahlil .kunlar-quti { margin-top: 18px; }
+.kunlar { --ustun: var(--qizil); --ustun-bugun: var(--krem); }
+.ulushlar i { height: 12px; border-radius: 6px; background: linear-gradient(var(--ulush), var(--ulush)) 0 0 / calc(var(--u) * 100%) 100% no-repeat var(--ulush-iz); }
+.yozuvlar li:last-child { border-bottom: 0; }
+
+/* ---------- Sozlamalar ---------- */
+.sozlama { background: var(--karta); color: var(--yozuv); --matn: var(--yozuv); --matn-2: var(--yozuv-2); --chiziq: var(--chiziq-k); border-radius: var(--r) 0 0 var(--r); scrollbar-width: thin; scrollbar-color: var(--hoshiya) transparent; }
+.sozlama-bosh { background: var(--karta); border-color: var(--chiziq-k); }
+.sozlama-bosh h2 { color: var(--yozuv); }
+.sozlama-tana section + section { border-color: var(--chiziq-k); }
+.tahrir input { border-color: transparent; border-radius: 16px; background: var(--maydon-k); }
+.tahrir input:focus-visible { border-color: var(--yozuv); }
+.sozlama .chiziqli { border-color: var(--hoshiya); }
+.sozlama .chiziqli:hover { background: var(--toq); border-color: var(--toq); color: var(--toq-m); }
+.sozlama .tugmalar label:has(+ input:focus-visible) { outline-color: var(--yozuv); }
+.rejimlar { grid-template-columns: repeat(3, 1fr); margin-top: 12px; }
+.sozlama-tana .rejimlar + p { margin-top: 10px; }
+.tiklash { border-radius: 16px; background: var(--maydon-k); }
+.tiklash p { color: var(--yozuv); }
+
+.past { margin: 0 16px 16px; border-radius: var(--r); background: var(--tim); }
+.past-menyu { border-radius: 24px 24px 0 0; background: var(--tim); }
+
+@media (min-width: 1061px) {
+  body { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: auto auto auto auto auto auto; gap: 12px; align-content: start; height: auto; min-height: var(--ekran); padding: 0 16px 16px; }
+  .tepa { grid-column: 1 / -1; padding-inline: 6px; }
+  .varaqlar, #moliya { display: contents; }
+  .varaq { overflow: visible; }
+  .korsat { grid-area: 2 / 1; }
+  #vazifalar { grid-area: 3 / 1 / 5; }
+  #odatlar { grid-area: 2 / 2 / 5; }
+  .m-asos { grid-area: 2 / 3 / 4; }
+  .m-tahlil { grid-area: 4 / 3; }
+  #m-forma { flex: 1; }
+  #m-ulush-quti { grid-area: 5 / 1; }
+  #m-royxat-quti { grid-area: 5 / 2 / 6 / 4; }
+  .past { grid-column: 1 / -1; margin: 0; }
+}
+@media (max-width: 1060px) {
+  .korsat, .varaqlar { margin-inline: 16px; }
+  .varaqlar { gap: 12px; margin-block: 12px 16px; }
+  #odatlar .o-tarix, #m-royxat-quti { flex: none; }
+}
+@media (max-width: 720px) {
+  :root { --yon: 18px; --r: 24px; }
+  .korsat, .varaqlar { margin-inline: 10px; }
+  .tepa { padding-inline: 12px; gap: 8px; }
+  #kun-holati { font-size: 1rem; }
+  .varaq { padding: 0; }
+  #vazifalar { padding: 18px var(--yon); }
+  .k { min-height: 164px; padding: 14px var(--yon); }
+  .k-sana b { font-size: 5.5rem; }
+}
+@media (max-width: 400px) {
+  .odat { min-height: 156px; padding: 14px; }
+  .odat .dona { width: 62px; right: 8px; top: 8px; }
+  .odat .quti { left: 14px; top: 14px; }
+}
