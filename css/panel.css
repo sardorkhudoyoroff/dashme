@@ -43,6 +43,7 @@ h3 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
 .qizilli { background: var(--qizil); color: #fff; }
 .qizilli:hover { background: var(--qizil-toq); }
 .chiziqli { border-color: #7a5a55; }
+.tugma:disabled { opacity: .45; cursor: default; }
 .chiziqli:hover { background: var(--krem); border-color: var(--krem); color: var(--siyoh); }
 .toq { background: var(--siyoh); color: #fff; }
 .toq:hover { background: var(--krem); color: var(--siyoh); }

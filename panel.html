@@ -149,7 +149,10 @@
 
 <footer class="past" id="z-qator" hidden>
   <p id="z-holat"></p>
-  <button type="button" class="tugma chiziqli" id="z-tez">Nusxa olish</button>
+  <div class="tugmalar">
+    <button type="button" class="tugma chiziqli" id="b-tez" hidden>Qurilmalarni birlashtirish</button>
+    <button type="button" class="tugma chiziqli" id="z-tez">Nusxa olish</button>
+  </div>
 </footer>
 
 <nav class="past-menyu" aria-label="Bo‘limlar">
@@ -185,6 +188,25 @@
       </div>
       <p id="r-izoh"></p>
     </section>
+    <section id="b-qism" hidden>
+      <h3>Qurilmalarni birlashtirish</h3>
+      <p id="b-matn" aria-live="polite"></p>
+      <p class="b-kim" id="b-kim"></p>
+      <div class="tugmalar">
+        <button type="button" class="tugma qizilli" id="b-kir">Google bilan kirish</button>
+        <button type="button" class="tugma qizilli" id="b-qayta" hidden>Qayta urinish</button>
+        <button type="button" class="tugma chiziqli" id="b-chiq" hidden>Chiqish</button>
+      </div>
+      <div class="tiklash" id="b-tasdiq" hidden>
+        <p>Yozuvlar shu qurilmada qolsinmi? Qurilma begonaniki bo‘lsa, o‘chirib chiqing: ular bazada saqlanib turadi.</p>
+        <p class="izoh" id="b-ochir-izoh">O‘chirib chiqish uchun avval hamma yozuv bazaga yetib borishi kerak.</p>
+        <div class="tugmalar">
+          <button type="button" class="tugma qizilli" id="b-qolsin">Qolsin</button>
+          <button type="button" class="tugma chiziqli" id="b-ochir">O‘chirib chiqish</button>
+          <button type="button" class="tugma chiziqli" id="b-bekor">Bekor qilish</button>
+        </div>
+      </div>
+    </section>
     <section>
       <h3>Odatlar</h3>
       <ul class="tahrir" id="s-odatlar"></ul>
@@ -202,7 +224,7 @@
     </section>
     <section>
       <h3>Zaxira nusxa</h3>
-      <p>Ma’lumotlar hozircha faqat shu brauzerda turadi. Brauzer tozalansa, ular o‘chadi, shuning uchun haftada bir marta nusxa oling. Nusxa oddiy fayl, unda moliya yozuvlaringiz ochiq turadi: uni begonaga bermang.</p>
+      <p id="z-izoh"></p>
       <p id="z-oxirgi"></p>
       <div class="tugmalar">
         <button type="button" class="tugma qizilli" id="z-ol">Nusxani yuklab olish</button>
@@ -220,10 +242,19 @@
   </div>
 </dialog>
 
+<dialog class="oyna" id="oyna" aria-labelledby="oyna-sar">
+  <h2 id="oyna-sar">Panel boshqa oynada ochildi</h2>
+  <p>Yozuvlar chalkashmasligi uchun panel bir vaqtda bitta oynada ishlaydi.</p>
+  <button type="button" class="tugma qizilli" id="oyna-shu">Shu oynada davom etish</button>
+</dialog>
+
 <div class="xabar" id="xabar" role="status" hidden><span id="xabar-matn"></span><button type="button" id="xabar-qaytar">Qaytarish</button></div>
 
 <noscript><p class="skriptsiz">Panel ishlashi uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.</p></noscript>
 <script src="js/ombor.js"></script>
+<script src="js/birlash.js"></script>
+<script src="js/firebase-sozlama.js"></script>
+<script src="js/bulut.js"></script>
 <script src="js/panel.js"></script>
 </body>
 </html>

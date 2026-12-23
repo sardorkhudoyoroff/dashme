@@ -1,7 +1,7 @@
 /* Ombor: panel ma’lumotlarini saqlaydi va tekshiradi.
-   Hozir hammasi shu brauzerda (localStorage). Keyin login va baza qo‘shilganda faqat shu fayl o‘zgaradi. */
+   Panel doim shu brauzerdagi (localStorage) holat bilan ishlaydi. Google bilan kirilsa, bulut.js uni baza bilan birlashtirib turadi. */
 const OMBOR = (function () {
-  const KALIT = "panel-1", BUZILGAN = "panel-1-buzilgan";
+  const KALIT = "panel-1", BUZILGAN = "panel-1-buzilgan", OYNA = "panel-oyna";
   const KUN = /^\d{4}-\d{2}-\d{2}$/;
   const VAQT = /^([01]\d|2[0-3]):[0-5]\d$/;
 
@@ -42,21 +42,47 @@ const OMBOR = (function () {
     return n;
   }
 
+  /* Asos: baza bilan oxirgi umumiy holat, { uid, m }. O‘chirilgan yozuv shu bilan solishtirib topiladi. Shuning uchun asos
+     holat bilan bitta matnda, doim birga yoziladi: biri eskirib qolsa, bor yozuv o‘chirilgandek ko‘rinadi. */
+  let asos = null;
+  const oqi = xom => {
+    const x = JSON.parse(xom), m = tozala(x), a = tozala(x?.baza?.m);
+    return { m, asos: a && typeof x.baza.uid === "string" ? { uid: x.baza.uid, m: a } : null };
+  };
+
+  /* Panel bir vaqtda bitta oynada yozadi, oxirgi ochilgani faol bo‘ladi: ikkitasi yozsa, biri ikkinchisining ustidan yozib yuboradi */
+  const shuOyna = id();
+  let belgili = false;   // belgi yozilmagan bo‘lsa (xotira yopiq yoki to‘la), shu oyna faol hisoblanadi
+  try { localStorage.setItem(OYNA, shuOyna); belgili = true; } catch { /* yuqorida aytilgan */ }
+  const faol = () => { try { return !belgili || [shuOyna, null].includes(localStorage.getItem(OYNA)); } catch { return true; } };
+
   return {
-    id, kunK, yangi, tozala, KALIT,
+    id, kunK, yangi, tozala, faol,
+    /* Panel boshqa oynada ochilganda aytadi */
+    almashsa(f) {
+      const qara = () => { if (!faol()) f(); };
+      addEventListener("storage", e => { if (e.key === OYNA) qara(); });
+      document.addEventListener("visibilitychange", qara);
+    },
     /* { malumot, holat: "bor" | "yangi" | "buzilgan" | "yopiq" } */
     ol() {
       let xom;
       try { xom = localStorage.getItem(KALIT); } catch { return { malumot: yangi(), holat: "yopiq" }; }
       if (!xom) return { malumot: yangi(), holat: "yangi" };
-      let m = null;
-      try { m = tozala(JSON.parse(xom)); } catch { /* pastda hal qilinadi */ }
-      if (m) return { malumot: m, holat: "bor" };
+      let x = null;
+      try { x = oqi(xom); } catch { /* pastda hal qilinadi */ }
+      if (x?.m) { asos = x.asos; return { malumot: x.m, holat: "bor" }; }
       try { localStorage.setItem(BUZILGAN, xom); } catch { /* joy yo‘q */ }
       return { malumot: yangi(), holat: "buzilgan" };
     },
+    /* Holatni asosi bilan yozadi. Yozib bo‘lmasa, oldingisi butun qoladi */
     yoz(m) {
-      try { localStorage.setItem(KALIT, JSON.stringify(m)); return true; } catch { return false; }
-    }
+      if (!faol()) return true;   // endi boshqa oyna yozadi, bu oyna shu zahoti yopiladi
+      try { localStorage.setItem(KALIT, JSON.stringify(asos ? { ...m, baza: asos } : m)); return true; } catch { return false; }
+    },
+    asosOl: uid => (asos?.uid === uid ? asos.m : null),
+    asosQoy(uid, m) { asos = { uid, m: structuredClone(m) }; },
+    /* Shu brauzerdagi hamma yozuvni o‘chiradi */
+    ochir() { asos = null; for (const k of [KALIT, BUZILGAN]) try { localStorage.removeItem(k); } catch { /* xotira yopiq */ } }
   };
 })();

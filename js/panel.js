@@ -1,4 +1,4 @@
-/* Panel: vazifalar, odatlar, moliya. Saqlash ishlari ombor.js da, kunduzgi va tungi rejim rejim.js da. */
+/* Panel: vazifalar, odatlar, moliya. Saqlash ombor.js da, qurilmalarni birlashtirish bulut.js va birlash.js da, kunduzgi va tungi rejim rejim.js da. */
 (function () {
   const $ = id => document.getElementById(id);
   const { kunK } = OMBOR;
@@ -62,17 +62,18 @@
   function saqla() {
     if (!OMBOR.yoz(m)) xabar("Saqlab bo‘lmadi: brauzer xotirasi yopiq yoki to‘lgan. Nusxa olib qo‘ying.", false, 0);
     chiz();
+    BULUT.ozgardi();
   }
   /* O‘zgarish qiladi. matn berilsa, "Qaytarish" tugmali xabar chiqadi. */
   function ozgartir(ish, matn) {
-    const eski = JSON.stringify(m);
+    const eski = matn && structuredClone(m);
     ish();
-    if (matn) { oldingi = eski; xabar(matn, true); }
+    if (matn) { oldingi = BIRLASH.farq(m, eski); xabar(matn, true); }
     saqla();
   }
   $("xabar-qaytar").addEventListener("click", () => {
     if (!oldingi) return;
-    m = JSON.parse(oldingi);
+    m = BIRLASH.qolla(oldingi, m);   // faqat shu ish qaytadi: orada boshqa qurilmadan kelgani joyida qoladi
     oldingi = null;
     clearTimeout(xabarVaqt);
     $("xabar").hidden = true;
@@ -83,7 +84,8 @@
   /* ---------- Vazifalar ---------- */
   const ochiqlar = () => m.vazifalar.filter(v => v.joy === "bugun" && !v.bajarildi);
   const joyBor = () => ochiqlar().length < BUGUN_CHEGARA;
-  const hozir = () => { const d = new Date(); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+  const soatMatn = d => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  const hozir = () => soatMatn(new Date());
   // Vaqti borlar soat bo‘yicha, vaqtsizlar ulardan keyin, yozilgan tartibida
   const vaqtBoyicha = a => [...a].sort((x, y) => (x.vaqt || "99").localeCompare(y.vaqt || "99"));
   /* "9", "930", "9:30", "18.45" → "09:00", "09:30", "18:45". Bo‘sh bo‘lsa null, xato bo‘lsa undefined */
@@ -122,7 +124,7 @@
       tugadi = true; tahrir = null;
       if (saqlansin && vaqt === undefined) xabar(VAQT_XATO);
       const yangiVaqt = vaqt === undefined ? v.vaqt : vaqt;
-      if (saqlansin && matn && (matn !== v.matn || yangiVaqt !== v.vaqt)) ozgartir(() => { v.matn = matn; v.vaqt = yangiVaqt; }); else chiz();
+      if (saqlansin && matn && (matn !== v.matn || yangiVaqt !== v.vaqt)) ozgartir(() => { const x = m.vazifalar.find(z => z.id === v.id); if (x) { x.matn = matn; x.vaqt = yangiVaqt; } }); else chiz();
     };
     const quti = el("div", { sinf: "tahrirda" }, s, k);
     quti.addEventListener("keydown", e => { if (e.key === "Enter") yop(true); if (e.key === "Escape") yop(false); });
@@ -399,13 +401,14 @@
 
   /* ---------- Sozlamalar ---------- */
   const soz = $("sozlama");
-  $("sozlama-och").addEventListener("click", () => { sozlamaChiz(); rejimChiz(); soz.showModal(); });
+  function sozlamaOch() { sozlamaChiz(); rejimChiz(); BULUT.tayyorla(); soz.showModal(); }
+  $("sozlama-och").addEventListener("click", sozlamaOch);
   $("sozlama-yop").addEventListener("click", () => soz.close());
   for (const d of [soz, tarix]) {
     d.addEventListener("click", e => { if (e.target === d) d.close(); });   // chetini bossa yopiladi
     d.addEventListener("close", () => document.body.append($("xabar")));
   }
-  soz.addEventListener("close", () => { tiklanadigan = null; $("z-tasdiq").hidden = true; });
+  soz.addEventListener("close", () => { tiklanadigan = null; $("z-tasdiq").hidden = $("b-tasdiq").hidden = true; });
 
   function tahrirQator(qiymat, nom, saqlash, ochirish) {
     const k = el("input", { type: "text", maxlength: 24, "aria-label": nom });
@@ -419,7 +422,7 @@
   }
   function sozlamaChiz() {
     $("s-odatlar").replaceChildren(...m.odatlar.map(o => tahrirQator(o.nom, "Odat nomi",
-      y => ozgartir(() => { o.nom = y; }),
+      y => ozgartir(() => { const x = m.odatlar.find(z => z.id === o.id); if (x) x.nom = y; }),   // orada boshqa qurilmadan yangi holat kelgan bo‘lishi mumkin
       () => { ozgartir(() => { m.odatlar = m.odatlar.filter(x => x.id !== o.id); }, `“${o.nom}” odati o‘chirildi.`); sozlamaChiz(); })));
     for (const t of ["chiqim", "kirim"]) $("s-" + t).replaceChildren(...m.turkumlar[t].map(nom => {
       let hozir = nom;
@@ -476,15 +479,95 @@
   addEventListener("rejim", rejimChiz);
   rejimChiz();
 
+  /* ---------- Qurilmalarni birlashtirish ---------- */
+  const BULUT_XATO = {
+    "permission-denied": "Bu Google hisobiga bazani ochish ruxsati yo‘q. Chiqib, o‘z hisobingiz bilan kiring.",
+    "resource-exhausted": "Bazaning bugungi bepul chegarasi tugadi. Yozganlaringiz shu qurilmada turibdi, ertaga o‘zi birlashadi."
+  };
+  const KIRISH_XATO = {
+    "auth/popup-blocked": "Brauzer Google oynasini ochmadi. Tugmani yana bir marta bosing.",
+    "auth/network-request-failed": "Google bilan bog‘lanib bo‘lmadi. Internetni tekshirib, yana urinib ko‘ring.",
+    "auth/unauthorized-domain": "Bu manzildan kirishga hali ruxsat berilmagan.",
+    "auth/popup-closed-by-user": "", "auth/cancelled-popup-request": ""   // foydalanuvchi o‘zi yopgan
+  };
+  let bulutHolat = null, kirmoqda = false;
+  function bulutChiz() {
+    const h = BULUT.holat(), v = BULUT.vaqt;
+    $("b-qism").hidden = !BULUT.bor;
+    $("b-matn").textContent = {
+      chiqqan: "Telefon va kompyuterda bir xil Google hisobi bilan kiring: vazifa, odat va moliya yozuvlari o‘zi birlashadi. Hozirgi yozuvlaringiz ham saqlanib qoladi.",
+      ulanmoqda: "Bazaga ulanmoqda…",
+      yuborilmoqda: "Yozuvlar bazaga yuborilmoqda…",
+      tayyor: `Hammasi birlashgan.${v ? ` Oxirgi tekshiruv ${soatMatn(v)} da.` : ""}`,
+      tarmoqsiz: "Internet yo‘q. Yozganlaringiz shu qurilmada turibdi, internet chiqqach o‘zi birlashadi.",
+      xato: BULUT_XATO[BULUT.xato] || "Bazaga ulanib bo‘lmadi. Yozganlaringiz shu qurilmada turibdi."
+    }[h];
+    $("b-kim").textContent = BULUT.kim;
+    $("b-kir").hidden = h !== "chiqqan";
+    $("b-chiq").hidden = h === "chiqqan";
+    $("b-qayta").hidden = h !== "xato";
+    $("b-ochir").disabled = h !== "tayyor";   // bazaga yetib bormagan yozuv o‘chib ketmasin
+    $("b-ochir-izoh").hidden = h === "tayyor";
+    if (h === "chiqqan") $("b-tasdiq").hidden = true;
+    $("sozlama-och").dataset.bulut = h;
+    $("sozlama-och").title = h === "xato" ? "Qurilmalar birlashmayapti" : h === "tarmoqsiz" ? "Internet yo‘q, yozuvlar hali birlashmagan" : "";
+    $("z-izoh").textContent = h === "chiqqan"
+      ? "Ma’lumotlar hozircha faqat shu brauzerda turadi. Brauzer tozalansa, ular o‘chadi, shuning uchun haftada bir marta nusxa oling. Nusxa oddiy fayl, unda moliya yozuvlaringiz ochiq turadi: uni begonaga bermang."
+      : "Yozuvlar bazada va qurilmalaringizda turadi. Oyda bir marta nusxa olsangiz, adashib o‘chirilgan narsani ham qaytarish mumkin. Nusxada moliya yozuvlaringiz ochiq turadi: uni begonaga bermang.";
+    if (kirmoqda && h === "tayyor") { kirmoqda = false; xabar("Birlashtirildi. Boshqa qurilmada ham shu hisob bilan kiring."); }
+    if (bulutHolat !== h) { bulutHolat = h; tepaChiz(); }
+  }
+  $("b-kir").addEventListener("click", async () => {
+    kirmoqda = true;
+    try { await BULUT.kir(); } catch (x) {
+      kirmoqda = false;
+      const matn = KIRISH_XATO[x?.code] ?? "Kirib bo‘lmadi. Birozdan keyin yana urinib ko‘ring.";
+      if (matn) xabar(matn, false, 10000);
+    }
+  });
+  $("b-qayta").addEventListener("click", () => BULUT.qayta());
+  $("b-chiq").addEventListener("click", () => { $("b-tasdiq").hidden = false; $("b-qolsin").focus(); });
+  $("b-bekor").addEventListener("click", () => { $("b-tasdiq").hidden = true; $("b-chiq").focus(); });
+  $("b-qolsin").addEventListener("click", async () => { await BULUT.chiq(); xabar("Hisobdan chiqdingiz. Yozuvlar shu qurilmada qoldi."); });
+  $("b-ochir").addEventListener("click", async () => {
+    if (BULUT.holat() !== "tayyor") return;
+    await BULUT.chiq();
+    OMBOR.ochir();
+    location.reload();
+  });
+  $("b-tez").addEventListener("click", () => { sozlamaOch(); $("b-kir").focus(); });
+  addEventListener("bulut", bulutChiz);
+
+  /* Bazadan birlashgan holat keldi. Yozilayotgan narsa ustidan chizilmaydi, false qaytsa keyinroq yana keladi */
+  const yozmoqda = () => { const f = document.activeElement; return !!(tahrir || tiklanadigan || (soz.open && soz.contains(f) && f.type === "text")); };
+  function bulutdan(n) {
+    if (yozmoqda()) return false;
+    m = n;
+    OMBOR.yoz(m);
+    chiz();
+    if (soz.open) sozlamaChiz();
+    return true;
+  }
+
+  /* ---------- Boshqa oyna ---------- */
+  OMBOR.almashsa(() => {
+    if ($("oyna").open) return;
+    BULUT.toxta();
+    for (const d of document.querySelectorAll("dialog[open]")) d.close();
+    $("oyna").showModal();
+  });
+  $("oyna").addEventListener("cancel", e => e.preventDefault());
+  $("oyna-shu").addEventListener("click", () => location.reload());
+  addEventListener("pageshow", e => { if (e.persisted) location.reload(); });   // “orqaga” bilan qaytilgan eski sahifa
+
   /* ---------- Zaxira nusxa ---------- */
   const borMi = () => m.vazifalar.length > 0 || m.pul.length > 0 || Object.keys(m.belgilar).length > 0;
   function nusxaOl() {
-    m.zaxira = bugun;
+    ozgartir(() => { m.zaxira = bugun; });
     const u = URL.createObjectURL(new Blob([JSON.stringify(m, null, 1)], { type: "application/json" }));
     const a = el("a", { href: u, download: `dashme-zaxira-${bugun}.json` });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(u), 5000);
-    saqla();
     xabar("Nusxa yuklab olindi. Uni ishonchli joyga qo‘ying.");
   }
   $("z-ol").addEventListener("click", nusxaOl);
@@ -499,7 +582,7 @@
     tiklanadigan = n;
     $("z-ha").hidden = !n;
     $("z-matn").textContent = n
-      ? `Faylda ${n.vazifalar.length} ta vazifa, ${n.odatlar.length} ta odat va ${n.pul.length} ta moliya yozuvi bor. Paneldagi hozirgi ma’lumotlar shular bilan almashtiriladi.`
+      ? `Faylda ${n.vazifalar.length} ta vazifa, ${n.odatlar.length} ta odat va ${n.pul.length} ta moliya yozuvi bor. Paneldagi hozirgi ma’lumotlar${BULUT.holat() === "chiqqan" ? "" : " hamma qurilmangizda"} shular bilan almashtiriladi.`
       : "Bu fayl panel nusxasi emas yoki buzilgan. Nomi “dashme-zaxira” bilan boshlanadigan faylni tanlang.";
     $("z-tasdiq").hidden = false;
     $(n ? "z-ha" : "z-yoq").focus();
@@ -525,7 +608,10 @@
     $("z-holat").textContent = kun === null ? "Zaxira nusxa hali olinmagan. Ma’lumotlar faqat shu brauzerda turibdi."
       : `Oxirgi zaxira nusxa: ${kun === 0 ? "bugun" : kun === 1 ? "kecha" : `${kun} kun oldin`}.`;
     $("z-oxirgi").textContent = kun === null ? "Hali nusxa olinmagan." : $("z-holat").textContent;
-    $("z-qator").hidden = !borMi() || (kun !== null && kun < 7);   // eslatma faqat kerak bo‘lganda
+    const yolgiz = BULUT.holat() === "chiqqan";
+    if (!yolgiz && kun === null) $("z-holat").textContent = $("z-oxirgi").textContent = "Hali nusxa olinmagan.";
+    $("b-tez").hidden = !BULUT.bor || !yolgiz;
+    $("z-qator").hidden = !yolgiz || !borMi() || (kun !== null && kun < 7);   // eslatma faqat kerak bo‘lganda
   }
   function korsatChiz() {
     const d = sanaga(bugun);
@@ -554,8 +640,6 @@
   }
   setInterval(kunTekshir, 30000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) kunTekshir(); });
-  // Panel ikkita oynada ochiq bo‘lsa, ikkalasi bir xil turadi
-  addEventListener("storage", e => { if (e.key === OMBOR.KALIT) { m = OMBOR.ol().malumot; oldingi = null; $("xabar").hidden = true; chiz(); } });
 
   const havolalar = [...document.querySelectorAll(".past-menyu a")];
   const kuzat = new IntersectionObserver(y => y.forEach(x => {
@@ -567,6 +651,18 @@
   if (boshHolat === "yangi") OMBOR.yoz(m);   // odatlar id si o‘zgarmasligi uchun
   navigator.storage?.persist?.().catch(() => {});
   chiz();
-  if (boshHolat === "buzilgan") xabar("Saqlangan ma’lumot o‘qilmadi, panel yangidan ochildi. Zaxira nusxangiz bo‘lsa, Sozlamalardan tiklang.", false, 0);
+  if (boshHolat === "buzilgan") {
+    if (BULUT.holat() === "chiqqan") xabar("Saqlangan ma’lumot o‘qilmadi, panel yangidan ochildi. Zaxira nusxangiz bo‘lsa, Sozlamalardan tiklang.", false, 0);
+    else xabar("Bu qurilmadagi yozuvlar o‘qilmadi, ular bazadan qayta olinadi.");
+  }
   if (boshHolat === "yopiq") xabar("Brauzer xotirasi yopiq: yozganlaringiz saqlanmaydi.", false, 0);
+
+  bulutChiz();
+  BULUT.boshla({
+    ol: () => structuredClone(m),
+    qabul: bulutdan,
+    yoz: () => OMBOR.yoz(m),
+    boshlangich: OMBOR.yangi().odatlar.map(o => o.nom)
+  });
+  if (location.protocol === "https:") navigator.serviceWorker?.register("sw.js").catch(() => {});   // internetsiz ham ochilishi uchun
 })();
