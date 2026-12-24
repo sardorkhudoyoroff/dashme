@@ -4,6 +4,7 @@ const OMBOR = (function () {
   const KALIT = "panel-1", BUZILGAN = "panel-1-buzilgan", OYNA = "panel-oyna";
   const KUN = /^\d{4}-\d{2}-\d{2}$/;
   const VAQT = /^([01]\d|2[0-3]):[0-5]\d$/;
+  const RASM = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+\/]+=*$/, RASM_CHEGARA = 200000;   // faqat rasmning o‘zi: manzil ham, SVG ham olinmaydi
 
   const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   const kunK = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -16,6 +17,7 @@ const OMBOR = (function () {
       belgilar: {},                        // { "2026-12-23": [odat id, …] }
       turkumlar: { chiqim: ["Ovqat", "Yo‘l", "O‘qish", "Sport", "Boshqa"], kirim: ["Maosh", "Boshqa"] },
       pul: [],                             // { id, tur: "chiqim" | "kirim", summa, turkum, kun }
+      rasm: null,                          // tepadagi doiradagi surat, data: ko‘rinishida; null bo‘lsa profildagi surat turadi
       zaxira: null                         // oxirgi nusxa olingan kun
     };
   }
@@ -38,6 +40,7 @@ const OMBOR = (function () {
     n.turkumlar = { chiqim: nomlar(x.turkumlar?.chiqim), kirim: nomlar(x.turkumlar?.kirim) };
     for (const t of ["chiqim", "kirim"]) if (!n.turkumlar[t].length) n.turkumlar[t] = asos.turkumlar[t];
     n.pul = royxat(x.pul).map(p => ({ id: matn(p?.id, 40) || id(), tur: p?.tur === "kirim" ? "kirim" : "chiqim", summa: Math.round(Number(p?.summa)), turkum: matn(p?.turkum, 24) || "Boshqa", kun: kun(p?.kun) })).filter(p => p.summa > 0 && Number.isSafeInteger(p.summa) && p.kun);
+    n.rasm = typeof x.rasm === "string" && x.rasm.length <= RASM_CHEGARA && RASM.test(x.rasm) ? x.rasm : null;
     n.zaxira = kun(x.zaxira);
     return n;
   }

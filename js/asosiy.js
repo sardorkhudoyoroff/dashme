@@ -1,29 +1,28 @@
-/* Til almashtirish, menyu, nusxalash va mayda narsalar */
-const xotira = {
-  ol(kalit) { try { return localStorage.getItem(kalit); } catch { return null; } },
-  yoz(kalit, qiymat) { try { localStorage.setItem(kalit, qiymat); } catch { /* xotira yopiq bo‘lsa, sayt baribir ishlaydi */ } }
-};
+/* Menyu, nusxalash, jonli ma’lumot va mayda narsalar */
 const kamHarakat = matchMedia("(prefers-reduced-motion: reduce)");
 
-let til = MATNLAR[xotira.ol("til")] ? xotira.ol("til") : "uz";
-const t = kalit => MATNLAR[til][kalit] ?? MATNLAR.uz[kalit] ?? kalit;
-
-function tilniQoy(yangi) {
-  til = yangi;
-  xotira.yoz("til", yangi);
-  document.documentElement.lang = yangi;
-  document.title = t("sahifa");
-  document.querySelectorAll("[data-i]").forEach(el => {
-    const k = el.dataset.i;
-    if (k.endsWith("_html")) el.innerHTML = t(k); else el.textContent = t(k);
-  });
-  document.querySelectorAll("[data-i-ph]").forEach(el => { el.placeholder = t(el.dataset.iPh); });
-  document.querySelectorAll("[data-i-alt]").forEach(el => { el.alt = t(el.dataset.iAlt); });
-  document.querySelectorAll("[data-i-label]").forEach(el => el.setAttribute("aria-label", t(el.dataset.iLabel)));
-  document.querySelectorAll("[data-til]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.til === yangi)));
-  document.dispatchEvent(new Event("til"));
+/* Boshqa saytdan jonli ma’lumot oladi va muddat (30 daqiqa) davomida saqlaydi. U sayt rad etsa (GitHub soatiga 60 ta kalitsiz murojaat beradi),
+   oxirgi saqlangan natija yaraydi. tanla — javobdan kerakli qismini ajratadi. */
+async function jonli(kalit, manzil, tanla, muddat = 30 * 60000) {
+  let k = null;
+  try { k = JSON.parse(xotira.ol(kalit)); } catch { /* buzilgan bo‘lsa, yangidan olinadi */ }
+  if (k?.qiymat && Date.now() - k.vaqt < muddat) return k.qiymat;
+  try {
+    const j = await fetch(manzil, { signal: AbortSignal.timeout(9000) });
+    if (!j.ok) throw new Error(`${j.status} ${manzil}`);
+    const qiymat = tanla(await j.json());
+    xotira.yoz(kalit, JSON.stringify({ vaqt: Date.now(), qiymat }));
+    return qiymat;
+  } catch (x) {
+    if (k?.qiymat) return k.qiymat;
+    throw x;
+  }
 }
-document.querySelectorAll("[data-til]").forEach(b => b.addEventListener("click", () => tilniQoy(b.dataset.til)));
+
+/* Til tugmalari */
+const tilTugmalar = document.querySelectorAll("[data-til]");
+tilTugmalar.forEach(b => b.addEventListener("click", () => tilniQoy(b.dataset.til)));
+document.addEventListener("til", () => tilTugmalar.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.til === til))));
 
 /* Menyu (telefon) */
 const navigatsiya = document.getElementById("navigatsiya");

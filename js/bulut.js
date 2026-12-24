@@ -1,7 +1,7 @@
 /* Bulut: Google bilan kirish va Firestore bazasi. Yozuvlarni birlashtirish mantig‘i birlash.js da.
    Kirilmagan bo‘lsa, Firebase umuman yuklanmaydi va panel faqat shu brauzerda ishlaydi. */
 const BULUT = (function () {
-  const MANBA = "https://www.gstatic.com/firebasejs/13.5.1/firebase-", BELGI = "panel-bulut";
+  const BELGI = "panel-bulut";   // sayt ham shunga qarab egasini taniydi: profil.js
   const bor = !!FIREBASE_SOZLAMA;
   let panel = null, fb = null, yuklash = null;
   let kim = null, dvigatel = null, tinglovchi = null;
@@ -21,13 +21,9 @@ const BULUT = (function () {
 
   function yukla() {
     return yuklash ||= (async () => {
-      const manzil = ["app", "auth", "firestore"].map(n => `${MANBA}${n}.js`);
-      // import() xatosi brauzer xotirasida qolib ketishi mumkin, shuning uchun avval fayllar to‘liq olinadi
-      await Promise.all(manzil.map(async u => { const j = await fetch(u); if (!j.ok) throw new Error(u); await j.arrayBuffer(); }));
-      const [a, b, c] = await Promise.all(manzil.map(u => import(u)));
+      const [a, b, c] = await firebaseOl("app", "auth", "firestore");
       const ilova = a.initializeApp(FIREBASE_SOZLAMA);
       fb = { ...b, ...c, ilova, auth: b.getAuth(ilova), db: c.getFirestore(ilova) };
-      fb.auth.languageCode = "uz";
       fb.onAuthStateChanged(fb.auth, u => {
         if (toxtagan) return;
         uz();
@@ -187,6 +183,7 @@ const BULUT = (function () {
       if (!fb) await yukla();
       const g = new fb.GoogleAuthProvider();
       g.setCustomParameters({ prompt: "select_account" });
+      fb.auth.languageCode = til;   // Google oynasi panel tilida ochilsin
       await fb.signInWithPopup(fb.auth, g);
     },
     async chiq() {

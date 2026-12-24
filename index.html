@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#050506">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Sardor Xudoyorov">
-<meta property="og:description" content="Holatdan kelib chiqib, o‘zing tanla.">
+<meta property="og:description" content="Har kuni bir yurish oldinga.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://sardorkhudoyoroff.github.io/dashme/">
 <meta property="og:image" content="https://sardorkhudoyoroff.github.io/dashme/images/dashme.jpg">
@@ -37,6 +37,8 @@
     <symbol id="i-tayyor" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
     <symbol id="i-menyu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
     <symbol id="i-yopish" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-qalam" viewBox="0 0 24 24"><path d="m5 19 1-4.500L16.500 4a2.100 2.100 0 0 1 3 3L9 17.500z"/></symbol>
+    <symbol id="i-sozla" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></symbol>
     <symbol id="i-qaytar" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
 
     <symbol id="d-1" viewBox="0 0 45 45"><path d="M22.500 8.500a6 6 0 0 1 3.900 10.600h2.100v2.800h-2.900c.4 5.600 2.300 9 5.400 12.600H14c3.100-3.600 5-7 5.400-12.600h-2.900v-2.800h2.100a6 6 0 0 1 3.900-10.600z"/><rect x="11.500" y="35.500" width="22" height="4.500" rx="1.600"/></symbol>
@@ -52,14 +54,19 @@
 
 <header class="tepa">
   <div class="menyu">
-    <a class="belgi" href="#bosh" aria-label="Sardor Xudoyorov">
-      <span class="belgi-doira"><svg viewBox="0 0 45 45"><use href="#d-2"/></svg></span>
-      <span data-i="ism">Sardor</span>
-    </a>
+    <div class="belgi">
+      <a href="#top" data-i-label="toliq_ism" aria-label="Sardor Xudoyorov">
+        <img class="belgi-rasm" id="rasm-ich" src="images/avatar.jpg" width="320" height="320" alt="">
+        <span data-i="ism">Sardor</span>
+      </a>
+      <!-- data-egasi turgan tugmalar faqat sayt egasiga ko‘rinadi: profil.js -->
+      <button type="button" class="rasm-och" id="rasm-och" data-egasi="rasm" aria-haspopup="dialog" data-i-label="rs_och" data-i-title="rs_och" hidden><svg class="ik" aria-hidden="true"><use href="#i-qalam"/></svg></button>
+    </div>
     <nav id="navigatsiya" class="havolalar" aria-label="Menyu">
       <a href="#haqimda" data-i="m_haqimda">Men haqimda</a>
       <a href="#qiziqishlar" data-i="m_qiziqish">Qiziqishlar</a>
       <a href="#shaxmat" data-i="m_shaxmat">Shaxmat</a>
+      <a href="#kitoblar" data-i="m_kitob">Kitoblar</a>
       <a href="#yol" data-i="m_yol">Yo‘l</a>
       <a href="#aloqa" data-i="m_aloqa">Aloqa</a>
     </nav>
@@ -70,6 +77,7 @@
         <button type="button" data-til="ru" aria-pressed="false">RU</button>
       </div>
       <a class="tugma tugma-qizil tugma-kichik menyu-tg" href="https://t.me/sardor_khudoyorov" target="_blank" rel="noopener">Telegram</a>
+      <button type="button" class="sozlama-och" data-egasi="" aria-haspopup="dialog" data-i-label="so_och" data-i-title="so_och" hidden><svg class="ik" aria-hidden="true"><use href="#i-sozla"/></svg></button>
       <button type="button" class="ochgich" aria-controls="navigatsiya" aria-expanded="false" data-i-label="m_och" aria-label="Menyuni ochish">
         <svg class="ik"><use href="#i-menyu"/></svg>
       </button>
@@ -109,19 +117,36 @@
   <!-- 2-varaq, krem: shior, qisqa ma’lumot, savol-javob -->
   <section class="varaq krem" id="haqimda">
     <div class="qator">
-      <h2 class="shior" data-i="shior_html">Holatdan kelib chiqib, <em>o‘zing tanla</em></h2>
+      <h2 class="shior" data-i="shior_html">Har kuni <em>bir yurish oldinga</em></h2>
       <div class="haqimda">
         <div class="haqimda-matn">
-          <p class="katta" data-i="haq_1">Bu mening shiorim. O‘quv markazida ish boshqaraman va prompt engineering o‘rganyapman.</p>
-          <p data-i="haq_2">Ingliz va rus tillarini bilaman, ularni yanada kuchaytiryapman. Maqsadim — IT sohasida eng zo‘r mutaxassislardan biri bo‘lish va o‘z biznesimni qurish.</p>
+          <p class="katta" data-i="haq_1">Bu mening shiorim: katta maqsadga ham bittadan qadam bilan yetiladi. O‘quv markazida ish boshqaraman va prompt engineering o‘rganyapman.</p>
+          <p data-i="haq_2">Ingliz va rus tillarini taxminan B2 darajada bilaman, ularni yanada kuchaytiryapman. Maqsadim — IT sohasida eng zo‘r mutaxassislardan biri bo‘lish va o‘z biznesimni qurish.</p>
         </div>
         <dl class="faktlar">
-          <div><dt data-i="f_yosh">Yosh</dt><dd>18</dd></div>
+          <div><dt data-i="f_yosh">Yosh</dt><dd data-i="yosh">18</dd></div>
           <div><dt data-i="f_shahar">Shahar</dt><dd data-i="f_jizzax">Jizzax</dd></div>
           <div><dt data-i="k_til">Tillar</dt><dd data-i="k_til_izoh">o‘zbek, ingliz, rus</dd></div>
           <div><dt data-i="f_hozir">Hozir</dt><dd data-i="f_hozir_i">prompt engineering</dd></div>
           <div><dt data-i="f_maqsad">Maqsad</dt><dd data-i="f_maqsad_i">IT, keyin o‘z biznesim</dd></div>
         </dl>
+      </div>
+      <div class="tajriba">
+        <div>
+          <h3 data-i="i_sar">Ishim</h3>
+          <p class="ish-joy"><b data-i="ish_joy">Raysar Academy</b><span data-i="i_vaqt">Jizzax, 2026-yil 12-dekabrdan beri</span></p>
+          <p data-i="i_1">O‘quv markazida ish boshqaruvchiman: o‘quvchilarni qabul qilaman, davomat va oylik to‘lovlarni yuritaman, dars materiallarini chop etib tayyorlayman.</p>
+          <p data-i="i_2">Markazda hozir ingliz tilidan IELTS va CEFR sertifikatlariga tayyorlaymiz. Boshqa fanlarni ham qo‘shamiz.</p>
+        </div>
+        <div>
+          <h3 data-i="n_sar">Olimpiadalar</h3>
+          <ul class="natijalar">
+            <li><b data-i="n_1">1-o‘rin</b><strong data-i="q_fiz">Fizika</strong><span data-i="n_sh9">shahar, 9-sinf</span></li>
+            <li><b data-i="n_1">1-o‘rin</b><strong data-i="n_ona">Ona tili</strong><span data-i="n_sh10">shahar, 10-sinf</span></li>
+            <li><b data-i="n_2">2-o‘rin</b><strong data-i="n_ona">Ona tili</strong><span data-i="n_v10">viloyat, 10-sinf</span></li>
+            <li><b data-i="n_2">2-o‘rin</b><strong data-i="n_ona">Ona tili</strong><span data-i="n_sh11">shahar, 11-sinf</span></li>
+          </ul>
+        </div>
       </div>
       <div class="suhbat">
         <div class="suhbat-chap">
@@ -157,17 +182,18 @@
           <article hidden>
             <h3 data-i="q_kitob">Kitob</h3>
             <p data-i="q_kitob_i">Bir necha kunda birovning yillab yig‘gan tajribasini o‘qib chiqish mumkin.</p>
+            <a class="havola" href="#kitoblar"><span data-i="q_kitob_h">Kitob javonimni ko‘rish</span><svg class="ik"><use href="#i-oq"/></svg></a>
             <svg class="surat-q" viewBox="0 0 320 150" aria-hidden="true"><path d="M0 140h320" class="ch"/><path d="M10 36h30v104H10zM88 52h24v88H88zM206 26h32v114h-32z"/><path class="q" d="M44 18h40v122H44zM162 40h40v100h-40z"/><path d="M116 28h42v112h-42zM250 38l30-8 26 102-30 8z"/><path class="t" d="M124 44h26M124 54h16M52 34h24M214 118h16M214 126h16"/></svg>
           </article>
           <article hidden>
             <h3 data-i="q_til">Tillar</h3>
-            <p data-i="q_til_i">Yangi til — yangi odamlar va yangi kitoblar degani.</p>
+            <p data-i="q_til_i">Yangi til — yangi odamlar va yangi kitoblar degani. Ingliz va rus tilim hozir taxminan B2 darajada.</p>
             <div class="salomlar" aria-hidden="true"><span>Salom</span><span>Hello</span><span>Привет</span></div>
           </article>
           <article hidden>
             <h3>IT</h3>
-            <p data-i="q_it_i">Prompt engineering bilan boshladim. Birinchi loyiham hozir ekraningizda turibdi.</p>
-            <a class="havola" href="#loyiha"><span data-i="q_it_h">Loyihani ko‘rish</span><svg class="ik"><use href="#i-oq"/></svg></a>
+            <p data-i="q_it_i">Prompt engineering bilan boshladim. Hozircha ikkita loyiham bor: shu sayt va kundalik panelim.</p>
+            <a class="havola" href="#loyiha"><span data-i="q_it_h">Loyihalarni ko‘rish</span><svg class="ik"><use href="#i-oq"/></svg></a>
             <svg class="surat-q" viewBox="0 0 320 150" aria-hidden="true"><path d="M0 140h320" class="ch"/><path class="q" d="M40 14h240v126H40z"/><path d="M56 44h208v80H56z"/><path class="t" d="m74 68 14 14-14 14M100 98h34"/><path d="M56 26h12v8H56zM74 26h12v8H74z"/></svg>
           </article>
           <article hidden>
@@ -232,11 +258,36 @@
             <p class="mayda" data-i="sh_saqla">Hisob faqat shu brauzerda saqlanadi.</p>
           </div>
         </div>
+        <div class="chesscom">
+          <h3 data-i="ch_sar">Chess.com’da ham o‘ynayman</h3>
+          <p data-i="ch_i">U yerda 2026-yil dekabrda boshladim.</p>
+          <div id="chesscom-hisob" hidden>
+            <dl class="hisob">
+              <div><dt data-i="ch_reyting">Reyting</dt><dd data-son="reyting"></dd></div>
+              <div><dt data-i="ch_oyin">O‘yinlar</dt><dd data-son="oyin"></dd></div>
+              <div><dt data-i="sh_yutuq">Yutuq</dt><dd data-son="galaba"></dd></div>
+            </dl>
+            <p class="mayda" data-i="ch_jonli">Rapid o‘yinlari. Raqamlar Chess.com’dan o‘zi yangilanadi.</p>
+          </div>
+          <a class="havola" href="https://www.chess.com/member/Sardor_Xudoyorov" target="_blank" rel="noopener"><span>Sardor_Xudoyorov</span><svg class="ik"><use href="#i-tashqi"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 5-varaq, krem: yo‘l zinasi va loyiha -->
+  <!-- 5-varaq, qizil: yotiq taxlangan kitoblar, eng tepadagisi hozir o‘qilayotgani. Ro‘yxatni kitoblar.js chizadi -->
+  <section class="varaq qizil" id="kitoblar">
+    <div class="qator">
+      <h2 data-i="kt_sar_html">Javonimdagi <em>kitoblar</em></h2>
+      <p class="ost" data-i="kt_ost">Har bir kitobdan keyin bir jumla fikrimni yozib qo‘yaman.</p>
+      <button type="button" class="tugma tugma-chiziq kt-tahrir" data-egasi="kitob" aria-haspopup="dialog" hidden><svg class="ik" aria-hidden="true"><use href="#i-qalam"/></svg><span data-i="so_kitob">Kitoblarni tahrirlash</span></button>
+      <ul class="javon" id="javon"></ul>
+      <p class="ost" id="kt-yoq" data-i="kt_yoq" hidden></p>
+      <button type="button" class="tugma tugma-chiziq kt-yana" id="kt-yana" hidden></button>
+    </div>
+  </section>
+
+  <!-- 6-varaq, krem: yo‘l zinasi va loyihalar -->
   <section class="varaq krem" id="yol">
     <div class="qator">
       <div class="yol">
@@ -245,7 +296,7 @@
           <p class="ost" data-i="y_ost">Piyoda taxtaning oxiriga yetsa, boshqa donaga aylanadi.</p>
         </div>
         <ol>
-          <li class="bor"><b data-i="y_1">Tillar</b><span data-i="y_1i">Ingliz va rus tilini bilaman, kuchaytiryapman</span></li>
+          <li class="bor"><b data-i="y_1">Tillar</b><span data-i="y_1i">Ingliz va rus tili taxminan B2 darajada, kuchaytiryapman</span></li>
           <li class="hoz"><svg viewBox="0 0 45 45" aria-hidden="true"><use href="#d-1"/></svg><b>Prompt engineering</b><span data-i="y_2i">Hozir shu yerdaman</span></li>
           <li><b data-i="y_3">IT mutaxassisi</b><span data-i="y_3i">Keyingi maqsad: sohaning eng zo‘rlaridan bo‘lish</span></li>
           <li><svg viewBox="0 0 45 45" aria-hidden="true"><use href="#d-5"/></svg><b data-i="y_4">Biznesmen</b><span data-i="y_4i">O‘z biznesimni qurish</span></li>
@@ -256,7 +307,7 @@
         <img src="images/dashme.jpg" width="1280" height="800" loading="lazy" data-i-alt="l_rasm" alt="DashMe saytining bosh sahifasi">
         <div class="loyiha-matn">
           <h3>DashMe</h3>
-          <p data-i="l_1">Birinchi loyiham — hozir ko‘rib turgan saytingiz. Uch tilda ishlaydi, ichida shaxmat o‘yini va GitHub’dan jonli ma’lumot bor.</p>
+          <p data-i="l_1">Birinchi loyiham — hozir ko‘rib turgan saytingiz. Uch tilda ishlaydi, ichida shaxmat o‘yini, GitHub va Chess.com’dan jonli ma’lumot bor.</p>
           <p class="mayda">HTML, CSS, JavaScript</p>
           <a class="tugma tugma-qora" href="https://github.com/sardorkhudoyoroff/dashme" target="_blank" rel="noopener"><span data-i="l_kod">GitHub’da ko‘rish</span><svg class="ik"><use href="#i-tashqi"/></svg></a>
           <div class="faollik">
@@ -265,10 +316,22 @@
           </div>
         </div>
       </article>
+
+      <article class="loyiha loyiha-teskari">
+        <img src="images/panel.jpg" width="1280" height="800" loading="lazy" data-i-alt="p_rasm" alt="DashMe panelining kompyuter va telefondagi ko‘rinishi">
+        <div class="loyiha-matn">
+          <h3>DashMe panel</h3>
+          <p data-i="p_1">Ikkinchi loyiham — o‘zim uchun kundalik panel. Vazifalar, odatlar va moliya bitta joyda, odat esa kun sayin shaxmat donasi bo‘lib o‘sadi.</p>
+          <p data-i="p_2">Telefon va kompyuterdagi yozuvlar birlashadi. Internetsiz ham ishlaydi, ilova bo‘lib o‘rnatiladi.</p>
+          <p class="mayda">HTML, CSS, JavaScript, Firebase</p>
+          <p class="mayda" data-i="p_izoh">Panel shaxsiy, shuning uchun rasmdagi yozuvlar namuna.</p>
+          <a class="tugma tugma-qora" href="https://github.com/sardorkhudoyoroff/dashme/blob/main/js/panel.js" target="_blank" rel="noopener"><span data-i="p_kod">Kodini ko‘rish</span><svg class="ik"><use href="#i-tashqi"/></svg></a>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- 6-varaq, qizil: aloqa -->
+  <!-- 7-varaq, qizil: aloqa -->
   <section class="varaq qizil aloqa" id="aloqa">
     <div class="qator">
       <h2 data-i="a_sar_html">Keling, <em>gaplashamiz</em></h2>
@@ -295,16 +358,23 @@
 <footer class="oxiri">
   <div class="qator">
     <span>© <span id="yil">2026</span> <span data-i="toliq_ism">Sardor Xudoyorov</span></span>
-    <a href="#bosh" data-i="tepaga">Tepaga qaytish</a>
+    <a href="#top" data-i="tepaga">Tepaga qaytish</a>
   </div>
   <p class="oxiri-ism" data-i="ism" aria-hidden="true">Sardor</p>
 </footer>
 
+<p class="egasi-xabar" id="egasi-xabar" role="alert"></p>
+
 <script src="js/matnlar.js"></script>
+<script src="js/til.js" data-kalit="til"></script>
 <script src="js/asosiy.js"></script>
+<script src="js/firebase-sozlama.js"></script>
+<script src="js/profil.js"></script>
+<script src="js/kitoblar.js"></script>
 <script src="js/ot.js"></script>
 <script src="js/suhbat.js"></script>
 <script src="js/github.js"></script>
+<script src="js/chesscom.js"></script>
 <script src="js/shaxmat-dvigatel.js"></script>
 <script src="js/shaxmat.js"></script>
 </body>

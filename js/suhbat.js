@@ -1,4 +1,4 @@
-/* "Mendan so‘rang" oynasi: javoblar matnlar.js dagi SUHBAT ro‘yxatidan olinadi */
+/* "Mendan so‘rang" oynasi: savol va javoblar matnlar.js da */
 (function () {
   const oyna = document.getElementById("suhbat-oyna");
   const tezkor = document.getElementById("tezkor");
@@ -18,7 +18,12 @@
     }
     return eng;
   }
-  const javob = id => (SUHBAT.find(m => m.id === id)?.javob ?? SUHBAT_BILMAYMAN)[til];
+  function javob(id) {
+    if (!id) return t("j_boshqa");
+    if (id === "kitob") return KITOB.javob();
+    if (id === "shior") return Object.assign(document.createElement("p"), { innerHTML: t("shior_html") }).textContent.replace(/[^.!?…]$/, "$&.");
+    return SUHBAT.find(m => m.id === id).javob?.[til] ?? t(`j_${id}`);
+  }
 
   function qator(sinf, matn) {
     const p = document.createElement("p");

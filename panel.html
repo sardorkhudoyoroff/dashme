@@ -12,11 +12,14 @@
 <link rel="apple-touch-icon" href="images/ilova-180.png">
 <meta name="apple-mobile-web-app-title" content="DashMe">
 <script src="js/rejim.js"></script>
+<script src="js/panel-matnlar.js"></script>
+<script src="js/til.js" data-kalit="panel-til"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap">
 <link rel="stylesheet" href="css/panel.css">
 <link rel="stylesheet" href="css/panel-taxta.css">
+<link rel="stylesheet" href="css/rasm.css">
 </head>
 <body>
 
@@ -42,25 +45,25 @@
 </svg>
 
 <header class="tepa">
-  <a class="belgi" href="index.html" aria-label="Profil sahifasi" title="Profil sahifasi"><svg viewBox="0 0 45 45"><use href="#p-ot"/></svg></a>
+  <button type="button" class="belgi" id="rasm-och" aria-haspopup="dialog" data-i-label="rs_och" data-i-title="rs_och" aria-label="Rasmni almashtirish" title="Rasmni almashtirish"><img id="rasm-ich" width="320" height="320" alt=""></button>
   <div class="tepa-matn">
     <h1 id="sana">Bugun</h1>
     <p id="kun-holati" aria-live="polite"></p>
   </div>
   <button type="button" class="ikonka rejim-tugma" id="rejim-tugma"><svg class="ik" aria-hidden="true"><use href="#p-oy"/></svg></button>
-  <button type="button" class="tugma chiziqli" id="sozlama-och"><svg class="ik"><use href="#p-sozla"/></svg><span>Sozlamalar</span></button>
+  <button type="button" class="tugma chiziqli" id="sozlama-och"><svg class="ik"><use href="#p-sozla"/></svg><span data-i="sozlamalar">Sozlamalar</span></button>
 </header>
 
-<section class="past kir-eslatma" id="i-kir" aria-label="Google bilan kirish" hidden>
-  <p>Ilovada hali yozuvlaringiz yo‘q. Boshqa qurilmalardagi yozuvlar bu yerda ham chiqishi uchun Google bilan kiring.</p>
-  <button type="button" class="tugma qizilli" id="i-kir-tugma">Google bilan kirish</button>
+<section class="past kir-eslatma" id="i-kir" data-i-label="b_kir" aria-label="Google bilan kirish" hidden>
+  <p data-i="b_kir_izoh">Ilovada hali yozuvlaringiz yo‘q. Boshqa qurilmalardagi yozuvlar bu yerda ham chiqishi uchun Google bilan kiring.</p>
+  <button type="button" class="tugma qizilli" id="i-kir-tugma" data-i="b_kir">Google bilan kirish</button>
 </section>
 
-<section class="korsat" id="korsat" aria-label="Bugungi holat">
+<section class="korsat" id="korsat" data-i-label="bugungi_holat" aria-label="Bugungi holat">
   <div class="k k-sana" aria-hidden="true"><b id="k-kun"></b><span id="k-hafta"></span><small id="k-oy"></small></div>
   <div class="k k-halqa">
     <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="iz" cx="60" cy="60" r="51"/><circle class="yoy" id="k-yoy" cx="60" cy="60" r="51" pathLength="100"/></svg>
-    <p><b id="k-bajar"></b><span>bugun bajarildi</span></p>
+    <p><b id="k-bajar"></b><span data-i="bugun_bajarildi">bugun bajarildi</span></p>
   </div>
 </section>
 
@@ -69,19 +72,19 @@
   <!-- Vazifalar -->
   <section class="varaq krem" id="vazifalar" aria-labelledby="v-sar">
     <div class="sar-qator">
-      <h2 id="v-sar">Vazifalar</h2>
-      <button type="button" class="tugma tarix-och" id="tarix-och" aria-haspopup="dialog"><svg class="ik" aria-hidden="true"><use href="#p-tarix"/></svg>Tarix</button>
+      <h2 id="v-sar" data-i="vazifalar">Vazifalar</h2>
+      <button type="button" class="tugma tarix-och" id="tarix-och" aria-haspopup="dialog"><svg class="ik" aria-hidden="true"><use href="#p-tarix"/></svg><span data-i="tarix">Tarix</span></button>
     </div>
     <form class="qoshish" id="v-forma" autocomplete="off">
-      <label class="yashirin" for="v-kirit">Yangi vazifa</label>
-      <input id="v-kirit" type="text" maxlength="140" placeholder="Nima qilish kerak?" enterkeyhint="done">
-      <label class="yashirin" for="v-vaqt">Vaqti, ixtiyoriy</label>
-      <input class="vaqt-kirit" id="v-vaqt" type="text" inputmode="numeric" maxlength="5" placeholder="Vaqt" enterkeyhint="done">
-      <button class="tugma qizilli kvadrat" type="submit" aria-label="Vazifa qo‘shish"><svg class="ik"><use href="#p-qosh"/></svg></button>
+      <label class="yashirin" for="v-kirit" data-i="v_yangi">Yangi vazifa</label>
+      <input id="v-kirit" type="text" maxlength="140" data-i-ph="v_nima" placeholder="Nima qilish kerak?" enterkeyhint="done">
+      <label class="yashirin" for="v-vaqt" data-i="v_vaqt_l">Vaqti, ixtiyoriy</label>
+      <input class="vaqt-kirit" id="v-vaqt" type="text" inputmode="numeric" maxlength="5" data-i-ph="v_vaqt" placeholder="Vaqt" enterkeyhint="done">
+      <button class="tugma qizilli kvadrat" type="submit" data-i-label="v_qosh" aria-label="Vazifa qo‘shish"><svg class="ik"><use href="#p-qosh"/></svg></button>
     </form>
-    <ol class="ishlar" id="v-bugun" aria-label="Bugungi ishlar"></ol>
+    <ol class="ishlar" id="v-bugun" data-i-label="bugungi_ishlar" aria-label="Bugungi ishlar"></ol>
     <div id="v-navbat-quti">
-      <h3>Navbat <span id="v-navbat-son"></span></h3>
+      <h3><span data-i="navbat">Navbat</span> <span id="v-navbat-son"></span></h3>
       <ul class="ishlar navbat" id="v-navbat"></ul>
     </div>
   </section>
@@ -90,15 +93,15 @@
   <section class="varaq qora" id="odatlar" aria-labelledby="o-sar">
     <div class="o-bosh">
     <div class="sar-qator">
-      <h2 id="o-sar">Odatlar</h2>
+      <h2 id="o-sar" data-i="odatlar">Odatlar</h2>
       <p id="o-kun" aria-live="polite"></p>
-      <button type="button" class="havola" id="o-bugun">Bugunga qaytish</button>
+      <button type="button" class="havola" id="o-bugun" data-i="o_bugunga">Bugunga qaytish</button>
     </div>
     <div class="odat-toplam" id="o-royxat" role="group" aria-labelledby="o-sar"></div>
     </div>
     <div class="o-tarix">
-    <div class="taxta" id="o-taxta" role="group" aria-label="Oxirgi 8 hafta. Kunni tanlang."></div>
-    <p class="izoh" id="o-izoh">Oxirgi 8 hafta. Katak qancha qizil bo‘lsa, o‘sha kuni shuncha ko‘p odat bajarilgan. Katakni bosib, o‘tgan kunni to‘g‘rilash mumkin. Odat ostidagi son necha kun ketma-ket bajarilganini bildiradi.</p>
+    <div class="taxta" id="o-taxta" role="group" data-i-label="o_taxta" aria-label="Oxirgi 8 hafta. Kunni tanlang."></div>
+    <p class="izoh" id="o-izoh" data-i="o_izoh">Oxirgi 8 hafta. Katak qancha qizil bo‘lsa, o‘sha kuni shuncha ko‘p odat bajarilgan. Katakni bosib, o‘tgan kunni to‘g‘rilash mumkin. Odat ostidagi son necha kun ketma-ket bajarilganini bildiradi.</p>
     </div>
   </section>
 
@@ -107,11 +110,11 @@
     <div class="m-asos">
     <div class="m-bosh">
     <div class="sar-qator">
-      <h2 id="m-sar">Moliya</h2>
+      <h2 id="m-sar" data-i="moliya">Moliya</h2>
       <div class="oy-tanla">
-        <button type="button" class="ikonka" id="m-oldin" aria-label="Oldingi oy"><svg class="ik"><use href="#p-chap"/></svg></button>
+        <button type="button" class="ikonka" id="m-oldin" data-i-label="m_oldin" aria-label="Oldingi oy"><svg class="ik"><use href="#p-chap"/></svg></button>
         <span id="m-oy" aria-live="polite"></span>
-        <button type="button" class="ikonka" id="m-keyin" aria-label="Keyingi oy"><svg class="ik"><use href="#p-ong"/></svg></button>
+        <button type="button" class="ikonka" id="m-keyin" data-i-label="m_keyin" aria-label="Keyingi oy"><svg class="ik"><use href="#p-ong"/></svg></button>
       </div>
     </div>
     <div class="qoldiq">
@@ -122,33 +125,33 @@
     </div>
     <form id="m-forma" autocomplete="off">
       <fieldset class="tur">
-        <legend class="yashirin">Yozuv turi</legend>
-        <label><input type="radio" name="tur" value="chiqim" checked><span>Chiqim</span></label>
-        <label><input type="radio" name="tur" value="kirim"><span>Kirim</span></label>
+        <legend class="yashirin" data-i="m_turi">Yozuv turi</legend>
+        <label><input type="radio" name="tur" value="chiqim" checked><span data-i="chiqim">Chiqim</span></label>
+        <label><input type="radio" name="tur" value="kirim"><span data-i="kirim">Kirim</span></label>
       </fieldset>
       <div class="summa-kirit">
-        <label class="yashirin" for="m-summa">Summa, so‘m</label>
-        <input id="m-summa" type="text" inputmode="numeric" placeholder="Summa, so‘m" enterkeyhint="next" aria-describedby="m-yordam">
-        <button type="button" class="tugma toq" id="m-ming" aria-label="Uchta nol qo‘shish">000</button>
+        <label class="yashirin" for="m-summa" data-i="m_summa">Summa, so‘m</label>
+        <input id="m-summa" type="text" inputmode="numeric" data-i-ph="m_summa" placeholder="Summa, so‘m" enterkeyhint="next" aria-describedby="m-yordam">
+        <button type="button" class="tugma toq" id="m-ming" data-i-label="m_ming" aria-label="Uchta nol qo‘shish">000</button>
       </div>
-      <p class="izoh" id="m-yordam" aria-live="polite">Summani yozing, keyin turkumni bosing.</p>
-      <div class="turkumlar" id="m-turkumlar" role="group" aria-label="Turkum"></div>
+      <p class="izoh" id="m-yordam" aria-live="polite" data-i="m_yordam">Summani yozing, keyin turkumni bosing.</p>
+      <div class="turkumlar" id="m-turkumlar" role="group" data-i-label="m_turkum" aria-label="Turkum"></div>
     </form>
     </div>
     <div class="m-tahlil">
     <dl class="jami" id="m-jami"></dl>
       <div class="kunlar-quti" id="m-kunlar-quti">
-        <h3>Kunlik chiqim</h3>
+        <h3 data-i="m_kunlik">Kunlik chiqim</h3>
         <div class="kunlar" id="m-kunlar" aria-hidden="true"></div>
         <p class="izoh" id="m-kunlar-izoh"></p>
       </div>
     </div>
     <div id="m-ulush-quti">
-      <h3>Pul nimaga ketdi</h3>
+      <h3 data-i="m_nimaga">Pul nimaga ketdi</h3>
       <ul class="ulushlar" id="m-ulush"></ul>
     </div>
     <div id="m-royxat-quti">
-      <h3>Yozuvlar</h3>
+      <h3 data-i="m_yozuvlar">Yozuvlar</h3>
       <ul class="yozuvlar" id="m-royxat"></ul>
       <button type="button" class="havola" id="m-hammasi"></button>
     </div>
@@ -158,97 +161,111 @@
 <footer class="past" id="z-qator" hidden>
   <p id="z-holat"></p>
   <div class="tugmalar">
-    <button type="button" class="tugma chiziqli" id="b-tez" hidden>Qurilmalarni birlashtirish</button>
-    <button type="button" class="tugma chiziqli" id="z-tez">Nusxa olish</button>
+    <button type="button" class="tugma chiziqli" id="b-tez" data-i="b_sar" hidden>Qurilmalarni birlashtirish</button>
+    <button type="button" class="tugma chiziqli" id="z-tez" data-i="z_tez">Nusxa olish</button>
   </div>
 </footer>
 
-<nav class="past-menyu" aria-label="Bo‘limlar">
-  <a href="#vazifalar">Vazifalar</a>
-  <a href="#odatlar">Odatlar</a>
-  <a href="#moliya">Moliya</a>
+<nav class="past-menyu" data-i-label="bolimlar" aria-label="Bo‘limlar">
+  <a href="#vazifalar" data-i="vazifalar">Vazifalar</a>
+  <a href="#odatlar" data-i="odatlar">Odatlar</a>
+  <a href="#moliya" data-i="moliya">Moliya</a>
 </nav>
 
 <dialog class="sozlama tarix" id="tarix" aria-labelledby="t-sar">
   <div class="sozlama-bosh">
-    <h2 id="t-sar">Vazifalar tarixi</h2>
-    <button type="button" class="ikonka" id="tarix-yop" aria-label="Yopish"><svg class="ik"><use href="#p-ochir"/></svg></button>
+    <h2 id="t-sar" data-i="t_sar">Vazifalar tarixi</h2>
+    <button type="button" class="ikonka" id="tarix-yop" data-i-label="yopish" aria-label="Yopish"><svg class="ik"><use href="#p-ochir"/></svg></button>
   </div>
   <div class="sozlama-tana">
-    <p id="t-bosh">Hali bajarilgan ish yo‘q. Vazifani belgilasangiz, u bajarilgan soati bilan shu yerga yoziladi.</p>
+    <p id="t-bosh" data-i="t_bosh">Hali bajarilgan ish yo‘q. Vazifani belgilasangiz, u bajarilgan soati bilan shu yerga yoziladi.</p>
     <div id="t-royxat"></div>
-    <button type="button" class="tugma chiziqli" id="t-yana">Oldingi kunlarni ko‘rsatish</button>
+    <button type="button" class="tugma chiziqli" id="t-yana" data-i="t_yana">Oldingi kunlarni ko‘rsatish</button>
   </div>
 </dialog>
 
 <dialog class="sozlama" id="sozlama" aria-labelledby="s-sar">
   <div class="sozlama-bosh">
-    <h2 id="s-sar">Sozlamalar</h2>
-    <button type="button" class="ikonka" id="sozlama-yop" aria-label="Yopish"><svg class="ik"><use href="#p-ochir"/></svg></button>
+    <h2 id="s-sar" data-i="sozlamalar">Sozlamalar</h2>
+    <button type="button" class="ikonka" id="sozlama-yop" data-i-label="yopish" aria-label="Yopish"><svg class="ik"><use href="#p-ochir"/></svg></button>
   </div>
   <div class="sozlama-tana">
     <section>
-      <h3 id="r-sar">Kunduzgi va tungi rejim</h3>
+      <h3 id="til-sar" data-i="til_sar">Panel tili</h3>
+      <div class="tur rejimlar" role="radiogroup" aria-labelledby="til-sar" aria-describedby="til-izoh">
+        <label><input type="radio" name="til" value="uz"><span lang="uz">O‘zbekcha</span></label>
+        <label><input type="radio" name="til" value="en"><span lang="en">English</span></label>
+        <label><input type="radio" name="til" value="ru"><span lang="ru">Русский</span></label>
+      </div>
+      <p id="til-izoh" data-i="til_izoh">Tanlov shu qurilmada saqlanadi. O‘zingiz yozgan vazifa, odat va turkumlar tarjima qilinmaydi.</p>
+    </section>
+    <section>
+      <h3 id="r-sar" data-i="r_sar">Kunduzgi va tungi rejim</h3>
       <div class="tur rejimlar" role="radiogroup" aria-labelledby="r-sar" aria-describedby="r-izoh">
-        <label><input type="radio" name="rejim" value="avto"><span>Avtomatik</span></label>
-        <label><input type="radio" name="rejim" value="kunduz"><span>Kunduzgi</span></label>
-        <label><input type="radio" name="rejim" value="tun"><span>Tungi</span></label>
+        <label><input type="radio" name="rejim" value="avto"><span data-i="r_avto">Avtomatik</span></label>
+        <label><input type="radio" name="rejim" value="kunduz"><span data-i="r_kunduz">Kunduzgi</span></label>
+        <label><input type="radio" name="rejim" value="tun"><span data-i="r_tun">Tungi</span></label>
       </div>
       <p id="r-izoh"></p>
     </section>
+    <section>
+      <h3 data-i="ps_sar">Profil sayti</h3>
+      <p data-i="ps_izoh">Saytdagi rasm, kitoblar va matnlarni saytning o‘z sozlamalarida o‘zgartirasiz.</p>
+      <div class="tugmalar"><a class="tugma chiziqli" href="index.html#sozlama" data-i="ps_och">Saytni tahrirlash</a></div>
+    </section>
     <section id="b-qism" hidden>
-      <h3>Qurilmalarni birlashtirish</h3>
+      <h3 data-i="b_sar">Qurilmalarni birlashtirish</h3>
       <p id="b-matn" aria-live="polite"></p>
       <p class="b-kim" id="b-kim"></p>
       <div class="tugmalar">
-        <button type="button" class="tugma qizilli" id="b-kir">Google bilan kirish</button>
-        <button type="button" class="tugma qizilli" id="b-qayta" hidden>Qayta urinish</button>
-        <button type="button" class="tugma chiziqli" id="b-chiq" hidden>Chiqish</button>
+        <button type="button" class="tugma qizilli" id="b-kir" data-i="b_kir">Google bilan kirish</button>
+        <button type="button" class="tugma qizilli" id="b-qayta" data-i="b_qayta" hidden>Qayta urinish</button>
+        <button type="button" class="tugma chiziqli" id="b-chiq" data-i="b_chiq" hidden>Chiqish</button>
       </div>
       <div class="tiklash" id="b-tasdiq" hidden>
-        <p>Yozuvlar shu qurilmada qolsinmi? Qurilma begonaniki bo‘lsa, o‘chirib chiqing: ular bazada saqlanib turadi.</p>
-        <p class="izoh" id="b-ochir-izoh">O‘chirib chiqish uchun avval hamma yozuv bazaga yetib borishi kerak.</p>
+        <p data-i="b_tasdiq">Yozuvlar shu qurilmada qolsinmi? Qurilma begonaniki bo‘lsa, o‘chirib chiqing: ular bazada saqlanib turadi.</p>
+        <p class="izoh" id="b-ochir-izoh" data-i="b_ochir_izoh">O‘chirib chiqish uchun avval hamma yozuv bazaga yetib borishi kerak.</p>
         <div class="tugmalar">
-          <button type="button" class="tugma qizilli" id="b-qolsin">Qolsin</button>
-          <button type="button" class="tugma chiziqli" id="b-ochir">O‘chirib chiqish</button>
-          <button type="button" class="tugma chiziqli" id="b-bekor">Bekor qilish</button>
+          <button type="button" class="tugma qizilli" id="b-qolsin" data-i="b_qolsin">Qolsin</button>
+          <button type="button" class="tugma chiziqli" id="b-ochir" data-i="b_ochir">O‘chirib chiqish</button>
+          <button type="button" class="tugma chiziqli" id="b-bekor" data-i="bekor">Bekor qilish</button>
         </div>
       </div>
     </section>
     <section id="i-qism" hidden>
-      <h3>Ilova qilib o‘rnatish</h3>
+      <h3 data-i="i_sar">Ilova qilib o‘rnatish</h3>
       <p id="i-matn"></p>
-      <div class="tugmalar" id="i-tugmalar"><button type="button" class="tugma qizilli" id="i-ornat">Ilovani o‘rnatish</button></div>
+      <div class="tugmalar" id="i-tugmalar"><button type="button" class="tugma qizilli" id="i-ornat" data-i="i_ornat">Ilovani o‘rnatish</button></div>
     </section>
     <section>
-      <h3>Odatlar</h3>
+      <h3 data-i="odatlar">Odatlar</h3>
       <ul class="tahrir" id="s-odatlar"></ul>
-      <button type="button" class="tugma chiziqli" data-qosh="odat">Odat qo‘shish</button>
+      <button type="button" class="tugma chiziqli" data-qosh="odat" data-i="s_odat_qosh">Odat qo‘shish</button>
     </section>
     <section>
-      <h3>Chiqim turkumlari</h3>
+      <h3 data-i="s_chiqim">Chiqim turkumlari</h3>
       <ul class="tahrir" id="s-chiqim"></ul>
-      <button type="button" class="tugma chiziqli" data-qosh="chiqim">Turkum qo‘shish</button>
+      <button type="button" class="tugma chiziqli" data-qosh="chiqim" data-i="s_turkum_qosh">Turkum qo‘shish</button>
     </section>
     <section>
-      <h3>Kirim turkumlari</h3>
+      <h3 data-i="s_kirim">Kirim turkumlari</h3>
       <ul class="tahrir" id="s-kirim"></ul>
-      <button type="button" class="tugma chiziqli" data-qosh="kirim">Turkum qo‘shish</button>
+      <button type="button" class="tugma chiziqli" data-qosh="kirim" data-i="s_turkum_qosh">Turkum qo‘shish</button>
     </section>
     <section>
-      <h3>Zaxira nusxa</h3>
+      <h3 data-i="z_sar">Zaxira nusxa</h3>
       <p id="z-izoh"></p>
       <p id="z-oxirgi"></p>
       <div class="tugmalar">
-        <button type="button" class="tugma qizilli" id="z-ol">Nusxani yuklab olish</button>
-        <label class="tugma chiziqli" for="z-fayl">Nusxadan tiklash</label>
+        <button type="button" class="tugma qizilli" id="z-ol" data-i="z_ol">Nusxani yuklab olish</button>
+        <label class="tugma chiziqli" for="z-fayl" data-i="z_tikla">Nusxadan tiklash</label>
         <input class="yashirin" type="file" id="z-fayl" accept="application/json,.json">
       </div>
       <div class="tiklash" id="z-tasdiq" role="alert" hidden>
         <p id="z-matn"></p>
         <div class="tugmalar">
-          <button type="button" class="tugma qizilli" id="z-ha">Almashtirish</button>
-          <button type="button" class="tugma chiziqli" id="z-yoq">Bekor qilish</button>
+          <button type="button" class="tugma qizilli" id="z-ha" data-i="z_almashtir">Almashtirish</button>
+          <button type="button" class="tugma chiziqli" id="z-yoq" data-i="bekor">Bekor qilish</button>
         </div>
       </div>
     </section>
@@ -256,12 +273,12 @@
 </dialog>
 
 <dialog class="oyna" id="oyna" aria-labelledby="oyna-sar">
-  <h2 id="oyna-sar">Panel boshqa oynada ochildi</h2>
-  <p>Yozuvlar chalkashmasligi uchun panel bir vaqtda bitta oynada ishlaydi.</p>
-  <button type="button" class="tugma qizilli" id="oyna-shu">Shu oynada davom etish</button>
+  <h2 id="oyna-sar" data-i="y_sar">Panel boshqa oynada ochildi</h2>
+  <p data-i="y_izoh">Yozuvlar chalkashmasligi uchun panel bir vaqtda bitta oynada ishlaydi.</p>
+  <button type="button" class="tugma qizilli" id="oyna-shu" data-i="y_shu">Shu oynada davom etish</button>
 </dialog>
 
-<div class="xabar" id="xabar" role="status" hidden><span id="xabar-matn"></span><button type="button" id="xabar-qaytar">Qaytarish</button></div>
+<div class="xabar" id="xabar" role="status" hidden><span id="xabar-matn"></span><button type="button" id="xabar-qaytar" data-i="qaytarish">Qaytarish</button></div>
 
 <noscript><p class="skriptsiz">Panel ishlashi uchun brauzerda JavaScript yoqilgan bo‘lishi kerak.</p></noscript>
 <script src="js/ombor.js"></script>
@@ -269,6 +286,7 @@
 <script src="js/firebase-sozlama.js"></script>
 <script src="js/fon.js"></script>
 <script src="js/bulut.js"></script>
+<script src="js/rasm.js"></script>
 <script src="js/panel.js"></script>
 </body>
 </html>

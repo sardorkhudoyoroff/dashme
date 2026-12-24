@@ -1,0 +1,24 @@
+/* Rasmni almashtirish oynasi (js/rasm.js). Panelda ranglar uning kunduzgi yoki tungi rejimidan olinadi, saytda verguldan keyingisi ishlaydi. */
+.rasm-oyna { width: min(380px, calc(100% - 32px)); padding: 14px 22px 22px; border: 0; border-radius: var(--r, 28px); background: var(--karta, #fdf7ec); color: var(--yozuv, #14070a); --matn: var(--yozuv, #14070a); font: 400 1rem/1.5 var(--shrift); text-align: center; }
+.rasm-oyna::backdrop { background: rgb(8 5 6 / .85); }
+.rasm-bosh { display: flex; align-items: center; justify-content: space-between; margin-right: -8px; }
+.rasm-bosh h2 { font: 600 1.5rem/44px var(--shrift); letter-spacing: -.01em; text-transform: none; color: inherit; }
+.rasm-yop { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; }
+.rasm-yop:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.rasm-doira { display: block; width: min(240px, 100%); height: auto; aspect-ratio: 1; margin: 16px auto; border-radius: 50%; background: var(--qizil-sahn); }
+canvas.rasm-doira { cursor: grab; touch-action: none; }
+canvas.rasm-doira:active { cursor: grabbing; }
+.rasm-oyna p { margin: 0 0 14px; color: var(--yozuv-2, #573a34); text-wrap: balance; }
+.rasm-oyna .rasm-xato { margin-top: 8px; color: var(--otdi, #a30520); font-weight: 600; }
+.rasm-oyna .rasm-xato:empty { display: none; }
+.rasm-oyna .tugmalar { justify-content: center; gap: 10px; }
+.rasm-oyna .tugma { min-height: 44px; padding: 0 20px; font-size: .9375rem; cursor: pointer; }
+.rasm-oyna .qizilli:hover { background: var(--qizil-toq); color: #fff; }
+.rasm-oyna .chiziqli { border-color: var(--hoshiya, #8a6a45); color: inherit; }
+.rasm-oyna .chiziqli:hover { background: var(--toq, #14070a); border-color: var(--toq, #14070a); color: var(--toq-m, #fff); }
+.rasm-oyna .tugma:disabled { opacity: .55; cursor: default; pointer-events: none; }
+.rasm-oyna .qizilli:disabled { background: var(--qizil); border-color: transparent; color: #fff; }
+.rasm-oyna .havola { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: .9375rem; }
+.rasm-oyna .tugmalar label:has(+ input:focus-visible) { outline: 3px solid var(--matn); outline-offset: 2px; }
+.rasm-yaqin { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-weight: 600; font-size: .9375rem; }
+.rasm-yaqin input { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--qizil); cursor: pointer; }

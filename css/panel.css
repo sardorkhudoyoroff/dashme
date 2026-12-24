@@ -17,6 +17,7 @@
 .qizil { --fon: var(--qizil-sahn); --matn: #fff; --matn-2: #ffe6d6; --chiziq: #e2566c; --maydon: var(--qizil-toq); }
 
 *, *::before, *::after { box-sizing: border-box; }
+html[data-kutadi] body { visibility: hidden; }   /* boshqa til tanlangan: matnlar qo‘yilguncha (til.js) */
 html { scrollbar-color: #5a3a3e var(--qora); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: var(--siyoh); color: #fff; font: 400 1rem/1.5 var(--shrift); }
 h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
@@ -39,7 +40,7 @@ h3 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
 .izoh { font-size: .875rem; color: var(--matn-2); text-wrap: pretty; }
 
 /* ---------- Tugmalar ---------- */
-.tugma { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 20px; border: 2px solid transparent; border-radius: 99px; background: none; font-weight: 600; font-size: .9375rem; line-height: 1.2; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.tugma { display: inline-flex; text-decoration: none; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 20px; border: 2px solid transparent; border-radius: 99px; background: none; font-weight: 600; font-size: .9375rem; line-height: 1.2; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
 .qizilli { background: var(--qizil); color: #fff; }
 .qizilli:hover { background: var(--qizil-toq); }
 .chiziqli { border-color: #7a5a55; }
@@ -56,8 +57,8 @@ h3 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
 
 /* ---------- Tepa ---------- */
 .tepa { display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 10px var(--yon); background: var(--siyoh); }
-.belgi { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--qizil); }
-.belgi svg { width: 32px; fill: #fff; }
+.belgi { width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 50%; overflow: hidden; background: var(--qizil-sahn); transition: box-shadow .15s; }
+.belgi img { display: block; width: 100%; height: 100%; }
 .tepa-matn { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; }
 h1 { font: 700 1.75rem/1.2 var(--poster); text-transform: uppercase; color: var(--krem); }
 #kun-holati { color: #c9bdb4; }

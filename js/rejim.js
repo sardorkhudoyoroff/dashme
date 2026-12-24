@@ -3,7 +3,7 @@
    Tanlov shu qurilmada, panel yozuvlaridan alohida saqlanadi. */
 const REJIM = (function () {
   const KALIT = "panel-rejim";
-  const JOY = { nom: "Jizzax", kenglik: 40.1158, uzunlik: 67.8422 };
+  const JOY = { kenglik: 40.1158, uzunlik: 67.8422 };   // Jizzax, nomi panel-matnlar.js dagi r_izoh_avto da
   const KUN = 864e5, UZB = 5 * 36e5;                       // O‘zbekiston vaqti: UTC+5, yozgi vaqt yo‘q
   const RANG = { kunduz: "#e3cda9", tun: "#0e0607" };      // brauzer ramkasi, css dagi --zamin bilan bir xil
   const sin = g => Math.sin(g * Math.PI / 180), cos = g => Math.cos(g * Math.PI / 180);
@@ -63,7 +63,7 @@ const REJIM = (function () {
   addEventListener("storage", e => { if (e.key === KALIT || e.key === null) { holat = ol(); qoy(); dispatchEvent(new Event("rejim")); } });
 
   return {
-    JOY, quyosh, keyingi, soat, hisob,
+    quyosh, keyingi, soat, hisob,
     get tur() { return holat.tur; },
     tanla(tur) { saqla({ tur, qol: null }); },
     /* Boshqa rejimga o‘tadi. Avtomatikda bu keyingi chiqish yoki botishgacha amal qiladi, keyin yana quyoshga qaraladi */
