@@ -479,6 +479,31 @@
   addEventListener("rejim", rejimChiz);
   rejimChiz();
 
+  /* ---------- Ilova qilib o‘rnatish ---------- */
+  const ilovaOyna = matchMedia("(display-mode: standalone)");
+  const ILOVA = ilovaOyna.matches || navigator.standalone === true;   // panel o‘rnatilgan belgisidan ochilgan
+  const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  let taklif = null;   // brauzer o‘rnatishga tayyor bo‘lsa, uning oynasi shu orqali ochiladi
+  function ilovaChiz() {
+    $("i-qism").hidden = ILOVA || ilovaOyna.matches;
+    $("i-tugmalar").hidden = !taklif;
+    $("i-matn").textContent = taklif ? "Panel ekranda o‘z belgisi bilan turadi va brauzer qatorisiz ochiladi. Yozuvlaringiz joyida qoladi."
+      : IOS ? "Brauzerning “Ulashish” tugmasini bosib, “Add to Home Screen” (ruscha “На экран „Домой“”) bandini tanlang. Keyin ilovani ochib, Google hisobingiz bilan bir marta kiring."
+      : "Brauzer menyusini ochib, “Ilovani o‘rnatish” yoki “Bosh ekranga qo‘shish” bandini tanlang. O‘rnatilgan bo‘lsa, panelni ekrandagi belgisidan oching.";
+  }
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); taklif = e; ilovaChiz(); });
+  addEventListener("appinstalled", () => { taklif = null; ilovaChiz(); xabar("O‘rnatildi. Endi panelni ekrandagi belgisidan oching."); });
+  ilovaOyna.addEventListener("change", ilovaChiz);
+  $("i-ornat").addEventListener("click", async () => {
+    const t = taklif;
+    if (!t) return;
+    taklif = null;   // bitta taklif bir marta ishlaydi, rad etilsa brauzer yangisini beradi
+    try { await t.prompt(); await t.userChoice; } catch { /* brauzer oynani ochmadi: pastda menyu yo‘li aytiladi */ }
+    ilovaChiz();
+  });
+  $("i-kir-tugma").addEventListener("click", () => $("b-kir").click());
+  ilovaChiz();
+
   /* ---------- Qurilmalarni birlashtirish ---------- */
   const BULUT_XATO = {
     "permission-denied": "Bu Google hisobiga bazani ochish ruxsati yo‘q. Chiqib, o‘z hisobingiz bilan kiring.",
@@ -490,7 +515,7 @@
     "auth/unauthorized-domain": "Bu manzildan kirishga hali ruxsat berilmagan.",
     "auth/popup-closed-by-user": "", "auth/cancelled-popup-request": ""   // foydalanuvchi o‘zi yopgan
   };
-  let bulutHolat = null, kirmoqda = false;
+  let bulutHolat = null, kirmoqda = 0, urinish = 0, kirishVaqt = 0;
   function bulutChiz() {
     const h = BULUT.holat(), v = BULUT.vaqt;
     $("b-qism").hidden = !BULUT.bor;
@@ -514,17 +539,31 @@
     $("z-izoh").textContent = h === "chiqqan"
       ? "Ma’lumotlar hozircha faqat shu brauzerda turadi. Brauzer tozalansa, ular o‘chadi, shuning uchun haftada bir marta nusxa oling. Nusxa oddiy fayl, unda moliya yozuvlaringiz ochiq turadi: uni begonaga bermang."
       : "Yozuvlar bazada va qurilmalaringizda turadi. Oyda bir marta nusxa olsangiz, adashib o‘chirilgan narsani ham qaytarish mumkin. Nusxada moliya yozuvlaringiz ochiq turadi: uni begonaga bermang.";
-    if (kirmoqda && h === "tayyor") { kirmoqda = false; xabar("Birlashtirildi. Boshqa qurilmada ham shu hisob bilan kiring."); }
+    if (kirmoqda && h !== "chiqqan") clearTimeout(kirishVaqt);
+    if (kirmoqda && h === "tayyor") { kirmoqda = 0; xabar("Birlashtirildi. Boshqa qurilmada ham shu hisob bilan kiring."); }
     if (bulutHolat !== h) { bulutHolat = h; tepaChiz(); }
   }
   $("b-kir").addEventListener("click", async () => {
-    kirmoqda = true;
+    const men = kirmoqda = ++urinish;
+    if (ILOVA && IOS) kirishKut(60000);
     try { await BULUT.kir(); } catch (x) {
-      kirmoqda = false;
+      if (men !== kirmoqda) return;   // tugma yana bosilgan, oldingi urinish bekor bo‘lgan
+      kirmoqda = 0;
+      clearTimeout(kirishVaqt);
       const matn = KIRISH_XATO[x?.code] ?? "Kirib bo‘lmadi. Birozdan keyin yana urinib ko‘ring.";
       if (matn) xabar(matn, false, 10000);
     }
   });
+  /* iPhone’da ilova ichidan ochilgan Google oynasi yopilganini Firebase bilmaydi, shuning uchun uni o‘zimiz kutamiz */
+  function kirishKut(muddat) {
+    clearTimeout(kirishVaqt);
+    kirishVaqt = setTimeout(() => {
+      if (!kirmoqda || BULUT.holat() !== "chiqqan") return;
+      kirmoqda = 0;
+      xabar("Kirish tugamadi, yana urinib ko‘ring. Baribir bo‘lmasa, panelni Safari’da oching: u yerda yozuvlaringiz birlashadi.", false, 20000);
+    }, muddat);
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && kirmoqda && ILOVA && IOS) kirishKut(12000); });
   $("b-qayta").addEventListener("click", () => BULUT.qayta());
   $("b-chiq").addEventListener("click", () => { $("b-tasdiq").hidden = false; $("b-qolsin").focus(); });
   $("b-bekor").addEventListener("click", () => { $("b-tasdiq").hidden = true; $("b-chiq").focus(); });
@@ -611,6 +650,7 @@
     const yolgiz = BULUT.holat() === "chiqqan";
     if (!yolgiz && kun === null) $("z-holat").textContent = $("z-oxirgi").textContent = "Hali nusxa olinmagan.";
     $("b-tez").hidden = !BULUT.bor || !yolgiz;
+    $("i-kir").hidden = !ILOVA || !BULUT.bor || !yolgiz || borMi();   // iPhone’da ilovaning xotirasi brauzernikidan alohida, u bo‘sh ochiladi
     $("z-qator").hidden = !yolgiz || !borMi() || (kun !== null && kun < 7);   // eslatma faqat kerak bo‘lganda
   }
   function korsatChiz() {
@@ -664,5 +704,6 @@
     yoz: () => OMBOR.yoz(m),
     boshlangich: OMBOR.yangi().odatlar.map(o => o.nom)
   });
+  if (!$("i-kir").hidden) BULUT.tayyorla();
   if (location.protocol === "https:") navigator.serviceWorker?.register("sw.js").catch(() => {});   // internetsiz ham ochilishi uchun
 })();

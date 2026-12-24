@@ -8,6 +8,9 @@
 <meta name="theme-color" content="#e3cda9">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="images/belgi.svg" type="image/svg+xml">
+<link rel="manifest" href="panel.webmanifest">
+<link rel="apple-touch-icon" href="images/ilova-180.png">
+<meta name="apple-mobile-web-app-title" content="DashMe">
 <script src="js/rejim.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +50,11 @@
   <button type="button" class="ikonka rejim-tugma" id="rejim-tugma"><svg class="ik" aria-hidden="true"><use href="#p-oy"/></svg></button>
   <button type="button" class="tugma chiziqli" id="sozlama-och"><svg class="ik"><use href="#p-sozla"/></svg><span>Sozlamalar</span></button>
 </header>
+
+<section class="past kir-eslatma" id="i-kir" aria-label="Google bilan kirish" hidden>
+  <p>Ilovada hali yozuvlaringiz yo‘q. Boshqa qurilmalardagi yozuvlar bu yerda ham chiqishi uchun Google bilan kiring.</p>
+  <button type="button" class="tugma qizilli" id="i-kir-tugma">Google bilan kirish</button>
+</section>
 
 <section class="korsat" id="korsat" aria-label="Bugungi holat">
   <div class="k k-sana" aria-hidden="true"><b id="k-kun"></b><span id="k-hafta"></span><small id="k-oy"></small></div>
@@ -206,6 +214,11 @@
           <button type="button" class="tugma chiziqli" id="b-bekor">Bekor qilish</button>
         </div>
       </div>
+    </section>
+    <section id="i-qism" hidden>
+      <h3>Ilova qilib o‘rnatish</h3>
+      <p id="i-matn"></p>
+      <div class="tugmalar" id="i-tugmalar"><button type="button" class="tugma qizilli" id="i-ornat">Ilovani o‘rnatish</button></div>
     </section>
     <section>
       <h3>Odatlar</h3>

@@ -1,7 +1,7 @@
 /* Panel internetsiz ham ochilishi uchun uning fayllarini brauzerda saqlab turadi.
    Internet bo‘lsa, doim yangisi olinadi. Saqlangani faqat tarmoq javob bermaganda ishlatiladi. */
-const NOM = "panel-fayllar-1", SHRIFT = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
-const FAYLLAR = ["panel.html", "css/panel.css", "css/panel-taxta.css", "js/rejim.js", "js/ombor.js", "js/birlash.js", "js/firebase-sozlama.js", "js/bulut.js", "js/panel.js", "images/belgi.svg"]
+const NOM = "panel-fayllar-2", SHRIFT = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+const FAYLLAR = ["panel.html", "panel.webmanifest", "css/panel.css", "css/panel-taxta.css", "js/rejim.js", "js/ombor.js", "js/birlash.js", "js/firebase-sozlama.js", "js/bulut.js", "js/panel.js", "images/belgi.svg"]
   .map(f => new URL(f, self.location).href);
 
 self.addEventListener("install", e => {

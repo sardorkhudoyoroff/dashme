@@ -1,0 +1,17 @@
+{
+  "id": "/dashme/panel.html",
+  "name": "DashMe panel",
+  "short_name": "DashMe",
+  "description": "Vazifalar, odatlar va moliya bitta joyda.",
+  "lang": "uz",
+  "start_url": "panel.html",
+  "scope": "panel.html",
+  "display": "standalone",
+  "background_color": "#e3cda9",
+  "theme_color": "#e3cda9",
+  "icons": [
+    { "src": "images/ilova-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/ilova-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "images/ilova-toliq-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
