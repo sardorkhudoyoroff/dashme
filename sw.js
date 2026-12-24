@@ -33,7 +33,7 @@ async function tarmoqdan(u, talab) {
   if (bor && Date.now() < sustGacha) return bor;
   let kechikdi = false;
   const tarmoq = (async () => {
-    const j = await fetch(talab);
+    const j = await fetch(talab, { cache: "no-cache" });   // GitHub Pages fayllarni 10 daqiqa eskicha ushlab turadi: yangi sahifaga eski fayl aralashmasin
     if (j.ok) {
       const nusxa = j.clone();
       await j.clone().blob();   // to‘liq yetib kelgach javob beriladi: yarmida uzilgan fayl panelni buzmasin
