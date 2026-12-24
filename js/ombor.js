@@ -80,6 +80,7 @@ const OMBOR = (function () {
       if (!faol()) return true;   // endi boshqa oyna yozadi, bu oyna shu zahoti yopiladi
       try { localStorage.setItem(KALIT, JSON.stringify(asos ? { ...m, baza: asos } : m)); return true; } catch { return false; }
     },
+    asosKim: () => asos?.uid || null,
     asosOl: uid => (asos?.uid === uid ? asos.m : null),
     asosQoy(uid, m) { asos = { uid, m: structuredClone(m) }; },
     /* Shu brauzerdagi hamma yozuvni o‘chiradi */

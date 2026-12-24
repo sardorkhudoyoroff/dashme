@@ -524,7 +524,7 @@
       ulanmoqda: "Bazaga ulanmoqda…",
       yuborilmoqda: "Yozuvlar bazaga yuborilmoqda…",
       tayyor: `Hammasi birlashgan.${v ? ` Oxirgi tekshiruv ${soatMatn(v)} da.` : ""}`,
-      tarmoqsiz: "Internet yo‘q. Yozganlaringiz shu qurilmada turibdi, internet chiqqach o‘zi birlashadi.",
+      tarmoqsiz: `Internet yo‘q. Yozganlaringiz shu qurilmada turibdi, internet chiqqach${BULUT.fonBor ? ", panel yopiq bo‘lsa ham," : ""} o‘zi birlashadi.`,
       xato: BULUT_XATO[BULUT.xato] || "Bazaga ulanib bo‘lmadi. Yozganlaringiz shu qurilmada turibdi."
     }[h];
     $("b-kim").textContent = BULUT.kim;

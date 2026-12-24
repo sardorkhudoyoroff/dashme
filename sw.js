@@ -1,9 +1,9 @@
 /* Panel internetsiz ham ochilishi uchun uning fayllarini brauzerda saqlab turadi.
    Internet bo‘lsa, yangisi olinadi. Tarmoq uzuq bo‘lsa yoki KUT ichida javob bermasa, saqlangani ochiladi.
    Panel fayli o‘zgarganda NOM dagi son oshiriladi: sust internetda hamma yangi fayl shunda birga yetib boradi. */
-const NOM = "panel-fayllar-3", SHRIFTLAR = "panel-shrift-1", SHRIFT = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+const NOM = "panel-fayllar-4", SHRIFTLAR = "panel-shrift-1", SHRIFT = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 const KUT = 2500, SUST = 30000;
-const FAYLLAR = ["panel.html", "panel.webmanifest", "css/panel.css", "css/panel-taxta.css", "js/rejim.js", "js/ombor.js", "js/birlash.js", "js/firebase-sozlama.js", "js/bulut.js", "js/panel.js", "images/belgi.svg"]
+const FAYLLAR = ["panel.html", "panel.webmanifest", "css/panel.css", "css/panel-taxta.css", "js/rejim.js", "js/ombor.js", "js/birlash.js", "js/firebase-sozlama.js", "js/fon.js", "js/bulut.js", "js/panel.js", "images/belgi.svg"]
   .map(f => new URL(f, self.location).href);
 
 self.addEventListener("install", e => {
@@ -19,6 +19,12 @@ self.addEventListener("activate", e => e.waitUntil((async () => {
   }
   await self.clients.claim();
 })()));
+
+/* Panel yopiqligida yozuvlarni yuborish: brauzer bu hodisani internet chiqqanda beradi */
+importScripts("js/ombor.js", "js/birlash.js", "js/firebase-sozlama.js", "js/fon.js", "js/fon-yubor.js");
+const korinib = async () => (await self.clients.matchAll({ type: "window", includeUncontrolled: true }))
+  .some(o => o.visibilityState === "visible" && o.url.split(/[?#]/)[0] === FAYLLAR[0]);
+self.addEventListener("sync", e => { if (e.tag === FON.TEG) e.waitUntil(FONDA.yubor(korinib)); });
 
 const kut = ms => new Promise(h => setTimeout(h, ms, null));
 let sustGacha = 0;   // shu paytgacha tarmoq so‘ralmaydi: bitta sahifaning hamma fayli bir joydan olinsin

@@ -65,6 +65,14 @@ const BIRLASH = (function () {
     return yig(x);
   }
 
+  /* gumon: bazaga yetgan-yetmagani noma’lum yuborish. Bazada turgani gumondagi bilan bir xil maydonlar yetgan hisoblanadi va asosga o‘tadi */
+  function tasdiq(asos, gumon, s) {
+    const x = yoy(asos), g = yoy(gumon), z = yoy(s);
+    for (const [k, v] of g) if (z.has(k) && teng(z.get(k), v)) x.set(k, v);
+    for (const k of [...x.keys()]) if (!g.has(k) && !z.has(k)) x.delete(k);
+    return yig(x);
+  }
+
   /* Qurilma bazaga birinchi marta ulanganda umumiy holat hali yo‘q: ikkalasidagi hamma yozuv olinadi.
      Bir xil nomli odatlar bitta bo‘ladi, tegilmagan boshlang‘ich odatlar qo‘shilmaydi. */
   function birinchi(m, s, boshlangich) {
@@ -124,7 +132,8 @@ const BIRLASH = (function () {
       if (!s || yolda || toxtadi) return;
       const m = ol(), asos = asosOl(), bu = s;
       const n = s.bosh ? m : asos ? qolla(farq(asos, m), s.m) : birinchi(m, s.m, boshlangich);
-      if (farq(m, n).length && !qabul(n)) { keyin(yur); return; }
+      // Panelga alohida nusxa beriladi: n yuborilguncha foydalanuvchi yozgan narsa unga qo‘shilib, yuborilgandek ko‘rinmasin
+      if (farq(m, n).length && !qabul(structuredClone(n))) { keyin(yur); return; }
       asosYoz(s.m);
       if (!s.bosh && !farq(s.m, n).length) { holat("tayyor"); return; }
       yolda = true;
@@ -150,5 +159,5 @@ const BIRLASH = (function () {
     };
   }
 
-  return { farq, qolla, birinchi, hujjatga, hujjatdan, oyi, sinxron };
+  return { farq, qolla, tasdiq, birinchi, hujjatga, hujjatdan, oyi, sinxron };
 })();
