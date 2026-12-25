@@ -8,7 +8,7 @@ const SOZLAMA = (function () {
       sz_kir_izoh: "Bu qism faqat sayt egasi uchun. Google hisobingiz bilan bir marta kiring: keyin sozlamalar tugmasi shu brauzerda menyuda doim turadi. Mehmonlar uni ko‘rmaydi.",
       sz_kir: "Google bilan kirish", sz_tayyorlanmoqda: "Tayyorlanmoqda…", sz_chiq: "Chiqish", sz_panel: "DashMe panelini ochish",
       sz_saqla: "Saqlash", sz_saqlanmoqda: "Saqlanmoqda…", sz_bekor: "Bekor qilish", sz_qaytar: "Qaytarish",
-      sz_saqlandi: "Saqlandi, saytda ko‘rinib turibdi.", sz_qaytdi: "Qaytarildi.",
+      sz_saqlandi: "Saqlandi, saytda ko‘rinib turibdi.", sz_shior: "Saqlandi. Havola ostidagi shior ham taxminan yarim soatda o‘zi yangilanadi.", sz_qaytdi: "Qaytarildi.",
       sx_tarmoq: "Internetga ulanib bo‘lmadi. Internetni tekshirib, yana urinib ko‘ring.",
       sx_tosildi: "Brauzer Google oynasini to‘sib qo‘ydi. Manzil satridan oyna ochishga ruxsat berib, yana bosing.",
       sx_begona: "Bu hisob sayt egasiniki emas. O‘z hisobingiz bilan kiring.",
@@ -42,7 +42,7 @@ const SOZLAMA = (function () {
       sz_kir_izoh: "This part is only for the owner of the site. Sign in with your Google account once, and the settings button will stay in the menu in this browser. Visitors don’t see it.",
       sz_kir: "Sign in with Google", sz_tayyorlanmoqda: "Getting ready…", sz_chiq: "Sign out", sz_panel: "Open the DashMe panel",
       sz_saqla: "Save", sz_saqlanmoqda: "Saving…", sz_bekor: "Cancel", sz_qaytar: "Undo",
-      sz_saqlandi: "Saved, it’s on the site now.", sz_qaytdi: "Restored.",
+      sz_saqlandi: "Saved, it’s on the site now.", sz_shior: "Saved. The motto under the link will update by itself in about half an hour.", sz_qaytdi: "Restored.",
       sx_tarmoq: "Could not connect. Check your internet connection and try again.",
       sx_tosildi: "The browser blocked the Google window. Allow pop-ups from the address bar and click again.",
       sx_begona: "This account does not belong to the owner of the site. Sign in with your own account.",
@@ -76,7 +76,7 @@ const SOZLAMA = (function () {
       sz_kir_izoh: "Эта часть только для владельца сайта. Войдите через Google один раз, и кнопка настроек останется в меню в этом браузере. Посетители её не видят.",
       sz_kir: "Войти через Google", sz_tayyorlanmoqda: "Подготовка…", sz_chiq: "Выйти", sz_panel: "Открыть панель DashMe",
       sz_saqla: "Сохранить", sz_saqlanmoqda: "Сохраняется…", sz_bekor: "Отмена", sz_qaytar: "Вернуть",
-      sz_saqlandi: "Сохранено, уже видно на сайте.", sz_qaytdi: "Возвращено.",
+      sz_saqlandi: "Сохранено, уже видно на сайте.", sz_shior: "Сохранено. Девиз под ссылкой обновится сам примерно за полчаса.", sz_qaytdi: "Возвращено.",
       sx_tarmoq: "Не удалось подключиться. Проверьте интернет и попробуйте ещё раз.",
       sx_tosildi: "Браузер заблокировал окно Google. Разрешите всплывающие окна в адресной строке и нажмите ещё раз.",
       sx_begona: "Этот аккаунт не принадлежит владельцу сайта. Войдите со своим аккаунтом.",
@@ -574,7 +574,8 @@ const SOZLAMA = (function () {
     if (!boldi) return;
     qoralamaTozala();
     matnlarChiz();
-    xabar(() => t("sz_saqlandi"));
+    // Havola ostida o‘zbekcha shior chiqadi, uni .github/workflows/havola.yml yangilab turadi
+    xabar(() => t(yozilgan.some(([k]) => k === "uz|shior_html") ? "sz_shior" : "sz_saqlandi"));
   });
   addEventListener("beforeunload", e => { if (bandmi || ish?.yozildi || Object.keys(qoralama).length) e.preventDefault(); });
 

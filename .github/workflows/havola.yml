@@ -1,0 +1,47 @@
+# Egasi sayt sozlamalarida shiorni saqlasa, havola ostida (Telegram va boshqalarda) chiqadigan yozuv ham o‘zi yangilanadi
+name: Havoladagi shior
+
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"   # har 15 daqiqada; soat boshida GitHub band bo‘ladi, shuning uchun chetroq daqiqalar
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/**"]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: havola
+
+jobs:
+  yangila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Shiorni bazadan olib, index.html ga yozish
+        run: |
+          loyiha=$(sed -nE 's/.*projectId: *"([^"]+)".*/\1/p' js/firebase-sozlama.js)
+          manzil="https://firestore.googleapis.com/v1/projects/$loyiha/databases/(default)/documents/ommaviy/profil"
+          # Baza vaqtincha javob bermasa, hech narsa o‘zgarmaydi: 15 daqiqadan keyin yana uriniladi
+          if ! curl -sSf --retry 3 --max-time 30 -o "$RUNNER_TEMP/hujjat.json" "$manzil" || ! perl .github/shior.pl "$RUNNER_TEMP/hujjat.json"; then
+            echo "::warning::Shior olinmadi, keyingi safar yana uriniladi"
+            git checkout -q -- index.html
+          fi
+
+      - name: Saytga chiqarish
+        env:
+          KALIT: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Havola: shior yangilandi" -- index.html
+          git push -q
+          # Robot yuborgan o‘zgarishdan keyin GitHub Pages o‘zi yangilanmaydi, buni so‘rash kerak
+          curl -sSf --retry 5 --retry-all-errors --max-time 30 -o /dev/null -X POST \
+            -H "Authorization: Bearer $KALIT" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/pages/builds"
