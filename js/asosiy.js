@@ -41,17 +41,17 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape" && navigatsiya.classList.contains("ochiq")) { menyuniQoy(false); ochgich.focus(); }
 });
 
-/* Qaysi bo‘limdaligini menyuda ko‘rsatish. Ikki bo‘lim chegarasida ham faqat bittasi, oxirgi kirgani belgilanadi */
-const ortada = new Set();
+/* Qaysi bo‘limdaligini menyuda ko‘rsatish. Ikkitasi birga ko‘rinsa (chegarada yoki bosh varaq ustida), pastdagisi belgilanadi */
+const bolimlar = [...document.querySelectorAll("main section[id]")], ortada = new Set();
 const bolimKuzat = new IntersectionObserver(yozuvlar => {
   for (const y of yozuvlar) if (y.isIntersecting) ortada.add(y.target.id); else ortada.delete(y.target.id);
-  const hozirgi = [...ortada].at(-1);
+  const hozirgi = bolimlar.findLast(s => ortada.has(s.id))?.id;
   if (!hozirgi) return;
   for (const a of navigatsiya.querySelectorAll("a")) {
     if (a.hash === `#${hozirgi}`) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
   }
 }, { rootMargin: "-45% 0px -54% 0px" });
-document.querySelectorAll("main > section[id]").forEach(s => bolimKuzat.observe(s));
+bolimlar.forEach(s => bolimKuzat.observe(s));
 
 /* Yon oyna chetini bossa yopiladi. Matn belgilanayotib sichqoncha tashqarida qo‘yib yuborilsa, yopilib ketmaydi */
 function chetidanYop(oyna) {
