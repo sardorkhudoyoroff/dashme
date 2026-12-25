@@ -2,7 +2,7 @@
    Kirilmagan bo‘lsa, Firebase umuman yuklanmaydi va panel faqat shu brauzerda ishlaydi. */
 const BULUT = (function () {
   const BELGI = "panel-bulut";   // sayt ham shunga qarab egasini taniydi: profil.js
-  const bor = !!FIREBASE_SOZLAMA;
+  const bor = !!FIREBASE_SOZLAMA && !globalThis.NAMUNA;   // namuna bazaga ulanmaydi: namuna.js
   let panel = null, fb = null, yuklash = null;
   let kim = null, dvigatel = null, tinglovchi = null;
   let ish = "ulanmoqda", xato = null, tarmoq = true, vaqt = null, toxtagan = false;

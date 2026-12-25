@@ -3,6 +3,7 @@
    Tanlov shu qurilmada, panel yozuvlaridan alohida saqlanadi. */
 const REJIM = (function () {
   const KALIT = "panel-rejim";
+  const joy = () => (globalThis.NAMUNA ? sessionStorage : localStorage);   // namuna.js
   const JOY = { kenglik: 40.1158, uzunlik: 67.8422 };   // Jizzax, nomi panel-matnlar.js dagi r_izoh_avto da
   const KUN = 864e5, UZB = 5 * 36e5;                       // O‘zbekiston vaqti: UTC+5, yozgi vaqt yo‘q
   const RANG = { kunduz: "#e3cda9", tun: "#0e0607" };      // brauzer ramkasi, css dagi --zamin bilan bir xil
@@ -29,7 +30,7 @@ const REJIM = (function () {
   /* { tur: "avto" | "kunduz" | "tun", qol: avtomatik paytida qo‘lda almashtirilgani { rejim, gacha } | null } */
   function ol() {
     let x = null;
-    try { x = JSON.parse(localStorage.getItem(KALIT)); } catch { /* yopiq yoki buzilgan: avtomatik */ }
+    try { x = JSON.parse(joy().getItem(KALIT)); } catch { /* yopiq yoki buzilgan: avtomatik */ }
     return {
       tur: x?.tur === "kunduz" || x?.tur === "tun" ? x.tur : "avto",
       qol: (x?.qol?.rejim === "kunduz" || x?.qol?.rejim === "tun") && Number.isFinite(x.qol.gacha) ? { rejim: x.qol.rejim, gacha: x.qol.gacha } : null
@@ -53,7 +54,7 @@ const REJIM = (function () {
   }
   function saqla(yangi) {
     holat = yangi;
-    try { localStorage.setItem(KALIT, JSON.stringify(holat)); } catch { /* sahifa yopilguncha amal qiladi */ }
+    try { joy().setItem(KALIT, JSON.stringify(holat)); } catch { /* sahifa yopilguncha amal qiladi */ }
     qoy();
   }
 

@@ -11,6 +11,7 @@
 <link rel="manifest" href="panel.webmanifest">
 <link rel="apple-touch-icon" href="images/ilova-180.png">
 <meta name="apple-mobile-web-app-title" content="DashMe">
+<script src="js/namuna.js"></script>
 <script src="js/rejim.js"></script>
 <script src="js/panel-matnlar.js"></script>
 <script src="js/til.js" data-kalit="panel-til"></script>
@@ -45,6 +46,7 @@
 </svg>
 
 <header class="tepa">
+  <aside class="namuna-tasma"><p data-i="n_matn">Bu namuna, yozuvlar o‘ylab topilgan. Bemalol bosib ko‘ring: oynani yopsangiz, hammasi o‘chib ketadi.</p><a href="index.html#loyihalar" data-i="n_qayt">Saytga qaytish</a></aside>
   <button type="button" class="belgi" id="rasm-och" aria-haspopup="dialog" data-i-label="rs_och" data-i-title="rs_och" aria-label="Rasmni almashtirish" title="Rasmni almashtirish"><img id="rasm-ich" width="320" height="320" alt=""></button>
   <div class="tepa-matn">
     <h1 id="sana">Bugun</h1>
@@ -158,7 +160,8 @@
   </section>
 </main>
 
-<footer class="past" id="z-qator" hidden>
+<!-- data-ozim: faqat panel egasiga kerak, namunada ko‘rinmaydi -->
+<footer class="past" id="z-qator" data-ozim hidden>
   <p id="z-holat"></p>
   <div class="tugmalar">
     <button type="button" class="tugma chiziqli" id="b-tez" data-i="b_sar" hidden>Qurilmalarni birlashtirish</button>
@@ -208,7 +211,7 @@
       </div>
       <p id="r-izoh"></p>
     </section>
-    <section>
+    <section data-ozim>
       <h3 data-i="ps_sar">Profil sayti</h3>
       <p data-i="ps_izoh">Saytdagi rasm, kitoblar va matnlarni saytning o‘z sozlamalarida o‘zgartirasiz.</p>
       <div class="tugmalar"><a class="tugma chiziqli" href="index.html#sozlama" data-i="ps_och">Saytni tahrirlash</a></div>
@@ -232,7 +235,7 @@
         </div>
       </div>
     </section>
-    <section id="i-qism" hidden>
+    <section id="i-qism" data-ozim hidden>
       <h3 data-i="i_sar">Ilova qilib o‘rnatish</h3>
       <p id="i-matn"></p>
       <div class="tugmalar" id="i-tugmalar"><button type="button" class="tugma qizilli" id="i-ornat" data-i="i_ornat">Ilovani o‘rnatish</button></div>
@@ -252,7 +255,7 @@
       <ul class="tahrir" id="s-kirim"></ul>
       <button type="button" class="tugma chiziqli" data-qosh="kirim" data-i="s_turkum_qosh">Turkum qo‘shish</button>
     </section>
-    <section>
+    <section data-ozim>
       <h3 data-i="z_sar">Zaxira nusxa</h3>
       <p id="z-izoh"></p>
       <p id="z-oxirgi"></p>

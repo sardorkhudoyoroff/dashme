@@ -1,8 +1,9 @@
-/* Kitob javoni: tepada hozir o‘qilayotgani, ostida o‘qib bo‘linganlari, oxirgi tugatilgani birinchi. Ro‘yxat PROFIL dan olinadi */
+/* Kitob javoni va kitoblar tarixi: tepada hozir o‘qilayotgani, ostida o‘qib bo‘linganlari, oxirgi tugatilgani birinchi. Ro‘yxat PROFIL dan olinadi.
+   Tarixni hamma o‘qiydi, undagi tugmalar esa faqat sayt egasida chiqadi va sozlamalardagi kitob shaklini ochadi (sozlama.js) */
 const KITOB = (function () {
-  const KORINADI = 6;   // o‘qilganlardan avval shunchasi chiqadi, qolgani tugma bilan ochiladi
+  const KORINADI = 6;   // javonda o‘qilganlardan shunchasi turadi, hammasi tarixda
   const joy = document.getElementById("javon"), yana = document.getElementById("kt-yana"), yoq = document.getElementById("kt-yoq");
-  let hammasi = false;
+  const oyna = document.getElementById("kt-tarix"), royxat = document.getElementById("kt-tarix-royxat"), qosh = document.getElementById("kt-qosh");
 
   const kech = nima => (a, b) => (b[nima] || "").localeCompare(a[nima] || "");
   const tartibla = r => ({
@@ -28,38 +29,91 @@ const KITOB = (function () {
   }
   const qator = (kalit, qiymat) => yasa("div", "", yasa("dt", "", t(kalit)), yasa("dd", "", qiymat));
 
-  function kitob(k, rang) {
-    const muqova = yasa("div", "muqova", yasa("b", "", k.nom), k.muallif && yasa("span", "", k.muallif));
-    muqova.lang = "uz";
+  function malumot(k, belgi) {
     const tarjima = til !== "uz" && k.tarjima[til], muddat = k.boshladi && k.tugadi && kun(k);
-    const belgi = k.holat === "hozir" ? "kt_hozir" : k.sevimli ? "kt_sevimli" : "";
-    const izoh = yasa("div", "tom-izoh",
+    return [
       belgi && yasa("p", "tom-belgi", t(belgi)),
       (k.boshladi || k.tugadi) && yasa("dl", "tom-sana",
         k.boshladi && qator("kt_boshladi", sana(k.boshladi)),
         k.tugadi && qator("kt_tugadi", muddat > 0 ? `${sana(k.tugadi)}, ${t("kt_kunda", muddat)}` : sana(k.tugadi))),
       tarjima && yasa("p", "tom-tarjima", t("jk_qosh", tarjima)),
-      k.holat !== "hozir" && tarjimali("p", "tom-fikr", k.fikr));
-    return yasa("li", rang, yasa("div", "tom", muqova), izoh);
+      k.holat !== "hozir" && tarjimali("p", "tom-fikr", k.fikr)
+    ];
+  }
+  // Rang pastdan sanaladi: tepaga yangi kitob qo‘shilsa ham, turganlarining rangi o‘zgarmaydi
+  const rang = (i, jami) => `rang-${(jami - 1 - i) % 3}`;
+
+  /* ---------- Javon ---------- */
+  function kitob(k, sinf) {
+    const muqova = yasa("div", "muqova", yasa("b", "", k.nom), k.muallif && yasa("span", "", k.muallif));
+    muqova.lang = "uz";
+    return yasa("li", sinf, yasa("div", "tom", muqova), yasa("div", "tom-izoh", ...malumot(k, k.holat === "hozir" ? "kt_hozir" : k.sevimli ? "kt_sevimli" : "")));
   }
   function chiz() {
     const { hozir, oqilgan } = tartibla(PROFIL.hozir.kitoblar);
-    const n = hammasi || oqilgan.length <= KORINADI + 1 ? oqilgan.length : KORINADI;
-    // Rang pastdan sanaladi: tepaga yangi kitob qo‘shilsa ham, turganlarining rangi o‘zgarmaydi
-    joy.replaceChildren(...hozir.map(k => kitob(k, "hozirgi")), ...oqilgan.slice(0, n).map((k, i) => kitob(k, `rang-${(oqilgan.length - 1 - i) % 3}`)));
+    const n = oqilgan.length <= KORINADI + 1 ? oqilgan.length : KORINADI;
+    joy.replaceChildren(...hozir.map(k => kitob(k, "hozirgi")), ...oqilgan.slice(0, n).map((k, i) => kitob(k, rang(i, oqilgan.length))));
     yana.hidden = n === oqilgan.length;
     yana.textContent = t("kt_yana", oqilgan.length - n);
     yoq.hidden = joy.childElementCount > 0;
+    if (oyna.open) tarixChiz();
   }
-  yana.addEventListener("click", () => {
-    const n = joy.childElementCount;
-    hammasi = true;
-    chiz();
-    joy.children[n].tabIndex = -1;
-    joy.children[n].focus({ preventScroll: true });
-  });
+
+  /* ---------- Tarix: tugatilgan yiliga qarab guruhlanadi, sanasi yozilmaganlari oxirida ---------- */
+  function tarixQatori(k, sinf, egasi) {
+    const nom = yasa("b", "", k.nom), muqova = yasa("div", "kt-muqova"), hozir = k.holat === "hozir";
+    nom.lang = "uz";
+    nom.tabIndex = -1;
+    muqova.setAttribute("aria-hidden", "true");
+    const muallif = k.muallif && yasa("span", "", k.muallif);
+    if (muallif) muallif.lang = "uz";
+    const tugma = (kalit, tur, uslub) => {
+      const b = yasa("button", `tugma tugma-kichik ${uslub}`, t(kalit));
+      b.type = "button";
+      b.setAttribute("aria-label", `${t(kalit)}: ${k.nom}`);
+      b.addEventListener("click", () => PROFIL.och("kitob", { tur, id: k.id }));
+      return b;
+    };
+    const kam = egasi ? [!k.boshladi && "boshladi", !hozir && !k.tugadi && "tugadi", !hozir && !k.fikr.uz && "fikr"].filter(Boolean) : [];
+    const li = yasa("li", sinf, muqova, yasa("div", "kt-malumot", nom, muallif,
+      ...malumot(k, !hozir && k.sevimli && "kt_sevimli"),
+      kam.length > 0 && yasa("p", "kt-yetmaydi", t("kt_yetmaydi", kam.map(x => t(`kt_y_${x}`)).join(", "))),
+      egasi && yasa("div", "tugmalar", hozir && tugma("kz_tugatdim", "tugat", "tugma-qora"), tugma("kz_tahrir", "tahrir", "tugma-chiziq"))));
+    li.dataset.id = k.id;
+    return li;
+  }
+  function tarixChiz() {
+    const { hozir, oqilgan } = tartibla(PROFIL.hozir.kitoblar), egasi = PROFIL.egasimi();
+    const guruh = (nom, qatorlar) => yasa("section", "", yasa("div", "kt-guruh", yasa("h3", "", nom), yasa("p", "", t("kt_soni", qatorlar.length))), yasa("ul", "", ...qatorlar));
+    const yillar = new Map();
+    oqilgan.forEach((k, i) => {
+      const y = k.tugadi.slice(0, 4);
+      if (!yillar.has(y)) yillar.set(y, []);
+      yillar.get(y).push(tarixQatori(k, rang(i, oqilgan.length), egasi));
+    });
+    document.getElementById("kt-tarix-soni").textContent = t("kt_jami", oqilgan.length);
+    royxat.replaceChildren(
+      ...(hozir.length ? [guruh(t("kt_hozir"), hozir.map(k => tarixQatori(k, "hozirgi", egasi)))] : []),
+      ...[...yillar].map(([y, qatorlar]) => guruh(y ? t("kt_yil", y) : t("kt_oldinroq"), qatorlar)));
+  }
+  function tarixOch() {
+    tarixChiz();
+    oyna.showModal();
+    oyna.scrollTop = 0;
+  }
+  /* Sozlamalardagi shakldan qaytilganda: o‘sha kitob ko‘rinib turadi */
+  function fokus(id) {
+    const li = id && [...royxat.querySelectorAll("li")].find(e => e.dataset.id === id);
+    if (li) li.scrollIntoView({ block: "nearest", behavior: "instant" });
+    (li?.querySelector("b") || qosh).focus({ preventScroll: true });
+  }
+  document.getElementById("kt-tarix-och").addEventListener("click", tarixOch);
+  yana.addEventListener("click", tarixOch);
+  document.getElementById("kt-tarix-yop").addEventListener("click", () => oyna.close());
+  chetidanYop(oyna);
   document.addEventListener("til", chiz);
   document.addEventListener("profil", chiz);
+  document.addEventListener("egasi", () => { if (oyna.open) tarixChiz(); });
 
   /* "Mendan so‘rang" dagi kitob haqidagi javob ham shu ro‘yxatdan yig‘iladi */
   function javob() {
@@ -72,5 +126,5 @@ const KITOB = (function () {
     return [hozir.length && t("jk_hozir", royxat(hozir)), oxirgi && t("jk_oxirgi", royxat([oxirgi])), sevimli.length && t("jk_sevimli", royxat(sevimli))]
       .filter(Boolean).join(" ") || t("kt_yoq");
   }
-  return { tartibla, sana, javob };
+  return { tartibla, sana, javob, oyna, fokus };
 })();

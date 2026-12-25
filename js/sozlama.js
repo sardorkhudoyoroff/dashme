@@ -4,7 +4,7 @@ const SOZLAMA = (function () {
   const EGASI = "sardorkhudoyoroff@gmail.com";
   const MATN = {
     uz: {
-      sz_sar: "Sayt sozlamalari", sz_yop: "Yopish", sz_bolim: "Bo‘limlar", sz_kitob: "Kitoblar", sz_matn: "Matnlar", sz_rasm: "Rasm",
+      sz_sar: "Sayt sozlamalari", sz_bolim: "Bo‘limlar", sz_kitob: "Kitoblar", sz_matn: "Matnlar", sz_rasm: "Rasm",
       sz_kir_izoh: "Bu qism faqat sayt egasi uchun. Google hisobingiz bilan bir marta kiring: keyin sozlamalar tugmasi shu brauzerda menyuda doim turadi. Mehmonlar uni ko‘rmaydi.",
       sz_kir: "Google bilan kirish", sz_tayyorlanmoqda: "Tayyorlanmoqda…", sz_chiq: "Chiqish", sz_panel: "DashMe panelini ochish",
       sz_saqla: "Saqlash", sz_saqlanmoqda: "Saqlanmoqda…", sz_bekor: "Bekor qilish", sz_qaytar: "Qaytarish",
@@ -17,26 +17,28 @@ const SOZLAMA = (function () {
       sx_ruxsat: "Baza ruxsat bermadi: Firebase’dagi qoida hali yangilanmagan.",
       sx_saqlanmadi: "Saqlanmadi. Internetni tekshirib, yana urinib ko‘ring. Yozganlaringiz shu yerda turibdi.",
       sx_band: "Boshqa qurilmada ham o‘zgartirilyapti. Birozdan keyin yana saqlang.",
-      kz_yoq: "Hozir o‘qilayotgan kitob yo‘q. Keyingisini kiriting.", kz_yangi: "Yangi kitob boshladim", kz_tugatdim: "Tugatdim", kz_tahrir: "Tahrirlash",
+      kz_yoq: "Hozir o‘qilayotgan kitob yo‘q. Keyingisini kiriting.", kz_yangi: "Yangi kitob boshladim",
       kz_oqilgan: "O‘qib bo‘lganlarim", kz_oldin: "Oldin o‘qiganimni qo‘shish", kz_sanasiz: "Boshlagan sanasi yozilmagan", kz_sanalarsiz: "Sanasi yozilmagan",
       kf_yangi: "Yangi kitob", kf_oldin: "Oldin o‘qigan kitobim", kf_tahrir: "Kitobni tahrirlash", kf_tugat: n => `“${n}” kitobini tugatdim`,
       kf_holat: "Holati", kf_oqildi: "O‘qib bo‘ldim", kf_nom: "Kitob nomi", kf_muallif: "Muallifi", kf_boshladi: "Boshlagan sanam", kf_tugadi: "Tugatgan sanam",
-      kf_fikr: "Bir jumla fikrim", kf_sevimli: "Eng yoqqan kitoblarimdan", kf_tarjima: "Inglizcha va ruschasi (shart emas)",
+      kf_fikr: "Bir jumla fikrim", kf_sevimli: "Eng yoqtirganlarim", kf_tarjima: "Inglizcha va ruschasi (shart emas)",
       kf_nom_en: "Nomi inglizcha", kf_fikr_en: "Fikrim inglizcha", kf_nom_ru: "Nomi ruscha", kf_fikr_ru: "Fikrim ruscha", kf_ochir: "Kitobni o‘chirish",
       kx_nom: "Kitob nomini yozing.", kx_muallif: "Muallifini yozing.", kx_boshladi: "Boshlagan sanangizni tanlang.", kx_tugadi: "Tugatgan sanangizni tanlang.",
       kx_fikr: "Kitob haqida bir jumla yozing.", kx_teskari: "Tugatgan sana boshlagan sanadan oldin bo‘lib qoldi.", kx_kelajak: "Sana bugundan keyin bo‘lmasin.",
       km_tugadi: n => `“${n}” o‘qilganlar tarixiga yozildi.`, km_ochdi: n => `“${n}” o‘chirildi.`,
-      mt_til: "Qaysi tildagi matn", mt_izoh: "Maydon bo‘sh qolsa, asl matn qaytadi.", mt_bosh: "Bosh sahifa", mt_haqimda: "Men haqimda", mt_ish: "Ishim", mt_suhbat: "“Mendan so‘rang” javoblari",
+      mt_til: "Qaysi tildagi matn", mt_izoh: "Maydon bo‘sh qolsa, asl matn qaytadi. *Yulduzcha* orasidagi gap saytda ajralib turadi, yulduzchalarni o‘chirmang.", mt_bosh: "Bosh sahifa", mt_haqimda: "Men haqimda", mt_ish: "Ishim", mt_suhbat: "“Mendan so‘rang” javoblari",
       mt_kasb: "Kasbim", mt_kirish: "Qisqa tanishtiruv", mt_hozir: "Hozir nima bilan bandman", mt_shior_html: "Shiorim (*yulduzcha* orasidagi so‘z boshqa rangda chiqadi)",
       mt_haq_1: "Birinchi xatboshi", mt_haq_2: "Ikkinchi xatboshi", mt_yosh: "Yoshim", mt_k_til_izoh: "Tillar", mt_f_hozir_i: "Hozir", mt_f_maqsad_i: "Maqsad",
       mt_ish_joy: "Ish joyim", mt_i_vaqt: "Shahar va vaqti", mt_i_1: "Nima ish qilaman", mt_i_2: "Markaz haqida",
       mt_j_kim: "Sardor kim?", mt_j_maqsad: "Maqsading nima?", mt_j_til: "Qaysi tillarni bilasan?", mt_j_ish: "Ish haqida",
+      mt_loyiha: "Loyihalar", mt_l_qisqa: "Sayt: qisqacha", mt_l_m_html: "Sayt: muammo", mt_l_y_html: "Sayt: yechim", mt_l_n1_html: "Sayt: 1-natija", mt_l_n2_html: "Sayt: 2-natija", mt_l_n3_html: "Sayt: 3-natija",
+      mt_p_qisqa: "Panel: qisqacha", mt_p_m_html: "Panel: muammo", mt_p_y_html: "Panel: yechim", mt_p_n1_html: "Panel: 1-natija", mt_p_n2_html: "Panel: 2-natija", mt_p_n3_html: "Panel: 3-natija",
       mt_eski: "Boshqa tilda o‘zgartirgansiz, bu yerda hali eski matn turibdi.", mt_eskilar: n => `, ${n} ta matn eski`, mt_x_yosh: "Yoshni raqam bilan yozing.",
       rz_izoh: "Bu rasm saytning menyusida turadi, uni hamma ko‘radi.", rz_och: "Rasmni almashtirish",
       rs_sar: "Saytdagi rasm", rs_izoh: "Bu rasmni saytga kirgan hamma ko‘radi."
     },
     en: {
-      sz_sar: "Site settings", sz_yop: "Close", sz_bolim: "Sections", sz_kitob: "Books", sz_matn: "Texts", sz_rasm: "Photo",
+      sz_sar: "Site settings", sz_bolim: "Sections", sz_kitob: "Books", sz_matn: "Texts", sz_rasm: "Photo",
       sz_kir_izoh: "This part is only for the owner of the site. Sign in with your Google account once, and the settings button will stay in the menu in this browser. Visitors don’t see it.",
       sz_kir: "Sign in with Google", sz_tayyorlanmoqda: "Getting ready…", sz_chiq: "Sign out", sz_panel: "Open the DashMe panel",
       sz_saqla: "Save", sz_saqlanmoqda: "Saving…", sz_bekor: "Cancel", sz_qaytar: "Undo",
@@ -49,7 +51,7 @@ const SOZLAMA = (function () {
       sx_ruxsat: "The database refused: the rule in Firebase has not been updated yet.",
       sx_saqlanmadi: "Not saved. Check your internet connection and try again. What you typed is still here.",
       sx_band: "Another device is changing this too. Save again in a moment.",
-      kz_yoq: "No book in progress. Add the next one.", kz_yangi: "I started a new book", kz_tugatdim: "Finished", kz_tahrir: "Edit",
+      kz_yoq: "No book in progress. Add the next one.", kz_yangi: "I started a new book",
       kz_oqilgan: "Books I’ve finished", kz_oldin: "Add a book I read earlier", kz_sanasiz: "No start date yet", kz_sanalarsiz: "No dates yet",
       kf_yangi: "New book", kf_oldin: "A book I read earlier", kf_tahrir: "Edit the book", kf_tugat: n => `I finished “${n}”`,
       kf_holat: "Status", kf_oqildi: "Finished", kf_nom: "Title", kf_muallif: "Author", kf_boshladi: "Started on", kf_tugadi: "Finished on",
@@ -58,17 +60,19 @@ const SOZLAMA = (function () {
       kx_nom: "Enter the title.", kx_muallif: "Enter the author.", kx_boshladi: "Choose the date you started.", kx_tugadi: "Choose the date you finished.",
       kx_fikr: "Write one sentence about the book.", kx_teskari: "The finish date is earlier than the start date.", kx_kelajak: "The date can’t be later than today.",
       km_tugadi: n => `“${n}” was added to your reading history.`, km_ochdi: n => `“${n}” was deleted.`,
-      mt_til: "Language of the text", mt_izoh: "Leave a field empty to bring back the original text.", mt_bosh: "Home", mt_haqimda: "About me", mt_ish: "My job", mt_suhbat: "“Ask me” answers",
+      mt_til: "Language of the text", mt_izoh: "Leave a field empty to bring back the original text. Words between *asterisks* stand out on the site, so keep the asterisks.", mt_bosh: "Home", mt_haqimda: "About me", mt_ish: "My job", mt_suhbat: "“Ask me” answers",
       mt_kasb: "My role", mt_kirish: "Short introduction", mt_hozir: "What I’m busy with now", mt_shior_html: "My motto (words between *asterisks* get another colour)",
       mt_haq_1: "First paragraph", mt_haq_2: "Second paragraph", mt_yosh: "My age", mt_k_til_izoh: "Languages", mt_f_hozir_i: "Now", mt_f_maqsad_i: "Goal",
       mt_ish_joy: "Where I work", mt_i_vaqt: "City and dates", mt_i_1: "What I do", mt_i_2: "About the centre",
       mt_j_kim: "Who is Sardor?", mt_j_maqsad: "What is your goal?", mt_j_til: "Which languages do you speak?", mt_j_ish: "About work",
+      mt_loyiha: "Projects", mt_l_qisqa: "Site: summary", mt_l_m_html: "Site: problem", mt_l_y_html: "Site: solution", mt_l_n1_html: "Site: result 1", mt_l_n2_html: "Site: result 2", mt_l_n3_html: "Site: result 3",
+      mt_p_qisqa: "Panel: summary", mt_p_m_html: "Panel: problem", mt_p_y_html: "Panel: solution", mt_p_n1_html: "Panel: result 1", mt_p_n2_html: "Panel: result 2", mt_p_n3_html: "Panel: result 3",
       mt_eski: "You changed this in another language. Here it is still the old text.", mt_eskilar: n => `, old texts: ${n}`, mt_x_yosh: "Enter the age as a number.",
       rz_izoh: "This photo sits in the site menu, and everyone sees it.", rz_och: "Change the photo",
       rs_sar: "Photo on the site", rs_izoh: "Everyone who visits the site sees this photo."
     },
     ru: {
-      sz_sar: "Настройки сайта", sz_yop: "Закрыть", sz_bolim: "Разделы", sz_kitob: "Книги", sz_matn: "Тексты", sz_rasm: "Фото",
+      sz_sar: "Настройки сайта", sz_bolim: "Разделы", sz_kitob: "Книги", sz_matn: "Тексты", sz_rasm: "Фото",
       sz_kir_izoh: "Эта часть только для владельца сайта. Войдите через Google один раз, и кнопка настроек останется в меню в этом браузере. Посетители её не видят.",
       sz_kir: "Войти через Google", sz_tayyorlanmoqda: "Подготовка…", sz_chiq: "Выйти", sz_panel: "Открыть панель DashMe",
       sz_saqla: "Сохранить", sz_saqlanmoqda: "Сохраняется…", sz_bekor: "Отмена", sz_qaytar: "Вернуть",
@@ -81,7 +85,7 @@ const SOZLAMA = (function () {
       sx_ruxsat: "База отказала: правило в Firebase ещё не обновлено.",
       sx_saqlanmadi: "Не сохранено. Проверьте интернет и попробуйте ещё раз. Написанное осталось здесь.",
       sx_band: "На другом устройстве тоже идут изменения. Сохраните ещё раз чуть позже.",
-      kz_yoq: "Сейчас книги в чтении нет. Добавьте следующую.", kz_yangi: "Начал новую книгу", kz_tugatdim: "Закончил", kz_tahrir: "Изменить",
+      kz_yoq: "Сейчас книги в чтении нет. Добавьте следующую.", kz_yangi: "Начал новую книгу",
       kz_oqilgan: "Прочитанные", kz_oldin: "Добавить прочитанную раньше", kz_sanasiz: "Дата начала не указана", kz_sanalarsiz: "Даты не указаны",
       kf_yangi: "Новая книга", kf_oldin: "Книга, прочитанная раньше", kf_tahrir: "Изменить книгу", kf_tugat: n => `Закончил «${n}»`,
       kf_holat: "Статус", kf_oqildi: "Прочитал", kf_nom: "Название", kf_muallif: "Автор", kf_boshladi: "Дата начала", kf_tugadi: "Дата окончания",
@@ -90,11 +94,13 @@ const SOZLAMA = (function () {
       kx_nom: "Напишите название.", kx_muallif: "Напишите автора.", kx_boshladi: "Выберите дату начала.", kx_tugadi: "Выберите дату окончания.",
       kx_fikr: "Напишите о книге одну фразу.", kx_teskari: "Дата окончания раньше даты начала.", kx_kelajak: "Дата не может быть позже сегодняшней.",
       km_tugadi: n => `«${n}» добавлена в историю чтения.`, km_ochdi: n => `«${n}» удалена.`,
-      mt_til: "Язык текста", mt_izoh: "Если оставить поле пустым, вернётся исходный текст.", mt_bosh: "Главная", mt_haqimda: "Обо мне", mt_ish: "Моя работа", mt_suhbat: "Ответы «Спросите меня»",
+      mt_til: "Язык текста", mt_izoh: "Если оставить поле пустым, вернётся исходный текст. Слова между *звёздочками* выделяются на сайте, не удаляйте звёздочки.", mt_bosh: "Главная", mt_haqimda: "Обо мне", mt_ish: "Моя работа", mt_suhbat: "Ответы «Спросите меня»",
       mt_kasb: "Моя должность", mt_kirish: "Короткое знакомство", mt_hozir: "Чем занят сейчас", mt_shior_html: "Мой девиз (слова между *звёздочками* будут другого цвета)",
       mt_haq_1: "Первый абзац", mt_haq_2: "Второй абзац", mt_yosh: "Мой возраст", mt_k_til_izoh: "Языки", mt_f_hozir_i: "Сейчас", mt_f_maqsad_i: "Цель",
       mt_ish_joy: "Место работы", mt_i_vaqt: "Город и даты", mt_i_1: "Что я делаю", mt_i_2: "О центре",
       mt_j_kim: "Кто такой Сардор?", mt_j_maqsad: "Какая у тебя цель?", mt_j_til: "Какие языки знаешь?", mt_j_ish: "О работе",
+      mt_loyiha: "Проекты", mt_l_qisqa: "Сайт: кратко", mt_l_m_html: "Сайт: проблема", mt_l_y_html: "Сайт: решение", mt_l_n1_html: "Сайт: результат 1", mt_l_n2_html: "Сайт: результат 2", mt_l_n3_html: "Сайт: результат 3",
+      mt_p_qisqa: "Панель: кратко", mt_p_m_html: "Панель: проблема", mt_p_y_html: "Панель: решение", mt_p_n1_html: "Панель: результат 1", mt_p_n2_html: "Панель: результат 2", mt_p_n3_html: "Панель: результат 3",
       mt_eski: "Вы изменили это на другом языке, здесь ещё старый текст.", mt_eskilar: n => `, старых текстов: ${n}`, mt_x_yosh: "Напишите возраст цифрами.",
       rz_izoh: "Это фото стоит в меню сайта, его видят все.", rz_och: "Сменить фото",
       rs_sar: "Фото на сайте", rs_izoh: "Это фото видят все, кто заходит на сайт."
@@ -108,12 +114,12 @@ const SOZLAMA = (function () {
   const uzun = (id, xos = "") => `<p class="sz-maydon"><label for="kf-${id}" data-i="kf_${id}"></label><textarea id="kf-${id}" maxlength="400" rows="2" ${xos}></textarea></p>`;
 
   document.body.insertAdjacentHTML("beforeend", `
-<dialog class="sozlama" id="sozlama" aria-labelledby="sz-sar">
-  <div class="sz-bosh">
+<dialog class="yon-oyna sozlama" id="sozlama" aria-labelledby="sz-sar">
+  <div class="oyna-bosh">
     <h2 id="sz-sar" data-i="sz_sar"></h2>
-    <button type="button" class="rasm-yop" id="sz-yop" data-i-label="sz_yop"><svg class="ik" aria-hidden="true"><use href="#i-yopish"/></svg></button>
+    <button type="button" class="oyna-yop" id="sz-yop" data-i-label="yopish"><svg class="ik" aria-hidden="true"><use href="#i-yopish"/></svg></button>
   </div>
-  <div class="sz-tana">
+  <div class="oyna-tana">
     <section id="sz-kirish" hidden>
       <p data-i="sz_kir_izoh"></p>
       <button type="button" class="tugma tugma-qizil" id="sz-kir"></button>
@@ -200,6 +206,7 @@ const SOZLAMA = (function () {
     joy.dataset.kalit = kalit || "";
     joy.textContent = kalit ? t(kalit) : "";
   }
+  const xabarQuti = $("sz-xabar").parentNode;
   let xabarVaqti = 0, qaytarish = null, xabarMatni = null;
   function xabar(f, qaytar) {
     clearTimeout(xabarVaqti);
@@ -295,7 +302,7 @@ const SOZLAMA = (function () {
       if (x.kalit === "sx_kirilmagan") {   // rasm oynasi ostida kutib turadi: kirgach, saqlash yana bosiladi
         keyin = "davom";
         kirishKorsat();
-        if (!oyna.open) oyna.showModal();
+        oynaniOch();
       }
       throw x;
     }
@@ -345,12 +352,13 @@ const SOZLAMA = (function () {
     if (oyna.open && oyna.contains(oldin)) oldin.focus({ preventScroll: true });
     if (muammo) {
       if (xatoJoyi) { xatoQoy(xatoJoyi, muammo); xatoJoyi.scrollIntoView({ block: "nearest" }); } else xabar(() => t(muammo));
-      if (muammo === "sx_kirilmagan") { kirishKorsat(); xatoQoy($("sz-kir-xato"), muammo); }
+      if (muammo === "sx_kirilmagan") { kirishKorsat(); xatoQoy($("sz-kir-xato"), muammo); oynaniOch(); }
     }
     return !muammo;
   }
 
   /* ---------- Kitoblar ---------- */
+  let tarixdan = false;   // shakl kitoblar tarixidan ochilgan
   let ish = null;   // ochiq shakl: { tur: "yangi" | "oldin" | "tugat" | "tahrir", k: kitob, yozildi: saqlanmagan yozuv bor }
   const KF = ["nom", "muallif", "boshladi", "tugadi", "fikr", "nom_en", "fikr_en", "nom_ru", "fikr_ru"];
 
@@ -416,6 +424,12 @@ const SOZLAMA = (function () {
     kf.hidden = true;
     $("kz-royxat").hidden = false;
     oyna.scrollTop = 0;
+    if (tarixdan) {   // ish tarix oynasida boshlangan: o‘sha yerga qaytiladi, xabar ham o‘sha yerda chiqadi
+      oyna.close();
+      KITOB.oyna.append(xabarQuti);
+      KITOB.fokus(fokus);
+      return;
+    }
     const li = fokus && [...oyna.querySelectorAll("#kz-royxat li")].find(e => e.dataset.id === fokus);
     (li?.querySelector("button") || $("kz-yangi")).focus({ preventScroll: !li });
   }
@@ -452,7 +466,7 @@ const SOZLAMA = (function () {
     }
     const boldi = await bajar(({ kitoblar, matn }) => ({ matn, kitoblar: kitoblar.some(x => x.id === k.id) ? kitoblar.map(x => (x.id === k.id ? k : x)) : [k, ...kitoblar] }), $("kf-xato"));
     if (!boldi) return;
-    shaklYop(tur === "tugat" ? null : k.id);   // tugatgach keyingi kitobni kiritish tugmasi tayyor turadi
+    shaklYop(tur === "tugat" && !tarixdan ? null : k.id);   // tugatgach keyingi kitobni kiritish tugmasi tayyor turadi
     xabar(tur === "tugat" ? () => t("km_tugadi", k.nom) : () => t("sz_saqlandi"));
   });
   $("kf-ochir").addEventListener("click", async () => {
@@ -588,13 +602,24 @@ const SOZLAMA = (function () {
     $("sz-kim").textContent = kim()?.email || "";
     ulan().then(() => { $("sz-kim").textContent = kim()?.email || ""; }, () => { /* internet yo‘q: saqlashda aytiladi */ });
   }
-  function och(bolim) {
+  function oynaniOch() {
+    if (oyna.open) return;
+    oyna.append(xabarQuti);
+    oyna.showModal();
+  }
+  function och(bolim, shakl) {
     keyin = bolim === "rasm" ? bolim : "";
     if (bolim === "rasm" && PROFIL.egasimi()) { RASM.och(); return; }
     if (bolim) { tanla("sz-bolim", bolim); bolimQoy(); }
     if (PROFIL.egasimi()) korsat();
     else { kirishKorsat(); panelni().catch(() => { /* internet yo‘q: kirish oynasida aytiladi */ }); }
-    if (!oyna.open) oyna.showModal();
+    tarixdan = !!shakl;
+    $("sz-sar").dataset.i = tarixdan ? "kt_tarix" : "sz_sar";
+    $("sz-sar").textContent = t($("sz-sar").dataset.i);
+    oyna.classList.toggle("faqat-shakl", tarixdan);
+    oynaniOch();
+    // Shu kitobning saqlanmay qolgan yozuvi bo‘lsa, u joyida turadi
+    if (shakl && !(ish?.yozildi && ish.tur === shakl.tur && ish.k?.id === shakl.id)) shaklOch(shakl.tur, PROFIL.hozir.kitoblar.find(k => k.id === shakl.id));
   }
   function chiz() {
     kitoblarChiz();
@@ -603,10 +628,8 @@ const SOZLAMA = (function () {
     $("rz-surat").src = $("rasm-ich").getAttribute("src");
   }
   $("sz-yop").addEventListener("click", () => oyna.close());
-  oyna.addEventListener("close", () => xabar());
-  let chetda = false;   // matn belgilanayotib sichqoncha tashqarida qo‘yib yuborilsa, yopilib ketmasin
-  oyna.addEventListener("pointerdown", e => { chetda = e.target === oyna && e.clientX < oyna.getBoundingClientRect().left; });
-  oyna.addEventListener("click", e => { if (chetda && e.target === oyna) oyna.close(); });
+  for (const o of [oyna, KITOB.oyna]) o.addEventListener("close", () => { if (xabarQuti.parentNode === o) xabar(); });
+  chetidanYop(oyna);
   document.addEventListener("profil", chiz);
   document.addEventListener("til", () => {
     for (const p of oyna.querySelectorAll(".sz-xato")) if (p.dataset.kalit) p.textContent = t(p.dataset.kalit);

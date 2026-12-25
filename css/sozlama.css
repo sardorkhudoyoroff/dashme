@@ -1,26 +1,14 @@
-/* Sayt sozlamalari oynasi (js/sozlama.js). Faqat sayt egasida yuklanadi, tugma va .rasm-… uslublari uslub.css va rasm.css dan olinadi. */
-.sozlama { --matn: #14070a; --matn-2: #573a34; --hoshiya: #8a6a45; --sahn: #fdf7ec; --maydon: #f3e6cf; --chiziq: #e0cba8; --xato: #a30520;
-  width: min(560px, 100%); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; border-radius: 28px 0 0 28px; background: var(--sahn); color: var(--matn); font: 400 1rem/1.5 var(--shrift); overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--hoshiya) transparent; }
-.sozlama::backdrop { background: rgb(8 5 6 / .7); }
-html:has(.sozlama[open]) { overflow: hidden; scrollbar-gutter: stable; }
-.sozlama[open] { display: flex; flex-direction: column; }
-.sz-bosh { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: max(14px, env(safe-area-inset-top)) 14px 14px 24px; background: var(--sahn); border-bottom: 1px solid var(--chiziq); }
-.sozlama h2 { font: 600 1.5rem/44px var(--shrift); letter-spacing: -.01em; text-transform: none; color: inherit; }
+/* Sayt sozlamalari oynasi (js/sozlama.js). Faqat sayt egasida yuklanadi. Oynaning o‘zi va tugmalar uslub.css da (.yon-oyna), .rasm-… uslublari rasm.css da. */
 .sozlama h3 { font: 600 1.125rem/1.4 var(--shrift); text-transform: none; color: inherit; outline: 0; }
-.sz-tana { flex: 1; padding: 20px 24px 32px; }
-.sz-tana p { color: var(--matn-2); }
 .sozlama section { padding-block: 22px; }
 .sozlama section + section { border-top: 1px solid var(--chiziq); }
-.sozlama .tugma { min-height: 48px; padding: 6px 22px; font-size: 1rem; line-height: 1.25; white-space: normal; text-align: center; }
-.sozlama .tugma-kichik { min-height: 44px; padding: 0 18px; font-size: .9375rem; }
-.sozlama .tugma-qizil:hover { background: var(--qizil-toq); color: #fff; }
-.sozlama .tugma-chiziq { border-color: var(--hoshiya); color: inherit; }
-.sozlama .tugma-chiziq:hover { background: var(--siyoh); border-color: var(--siyoh); color: #fff; }
 .sozlama .tugma:disabled { opacity: .5; cursor: default; pointer-events: none; }
 .sozlama .tugma-qizil:disabled { background: var(--qizil); border-color: transparent; color: #fff; }
 .sozlama .tugma-qora:disabled { background: var(--siyoh); border-color: transparent; color: #fff; }
 .sozlama .tugma-chiziq:disabled { color: inherit; border-color: var(--hoshiya); }
 .sozlama section > .tugma, #sz-kir { margin-top: 16px; }
+
+.faqat-shakl :is(#sz-ichi > .sz-tanlov, .sz-hisob) { display: none; }   /* kitoblar tarixidan ochilganda faqat shakl turadi */
 
 /* Bo‘lim va til tanlovi */
 .sz-tanlov { display: flex; gap: 4px; padding: 4px; border-radius: 18px; background: var(--maydon); }
@@ -79,9 +67,6 @@ html:has(.sozlama[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .sz-xabar:not(:has(p:not(:empty))) { display: none; }
 .sz-xabar button { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--krem); font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
 .sz-xabar :focus-visible { outline-color: #fff; }
-@media (max-width: 560px) {
-  .sozlama { border-radius: 0; }
-  .sz-bosh { padding-left: 18px; padding-right: 8px; }
-  .sz-tana { padding-inline: 18px; }
+@media (max-width: 640px) {
   .sz-past { margin-inline: -18px; padding-inline: 18px; }
 }

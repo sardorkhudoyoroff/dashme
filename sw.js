@@ -1,9 +1,9 @@
 /* Panel internetsiz ham ochilishi uchun uning fayllarini brauzerda saqlab turadi.
    Internet bo‘lsa, yangisi olinadi. Tarmoq uzuq bo‘lsa yoki KUT ichida javob bermasa, saqlangani ochiladi.
    Panel fayli o‘zgarganda NOM dagi son oshiriladi: sust internetda hamma yangi fayl shunda birga yetib boradi. */
-const NOM = "panel-fayllar-6", SHRIFTLAR = "panel-shrift-1", SHRIFT = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+const NOM = "panel-fayllar-7", SHRIFTLAR = "panel-shrift-1", SHRIFT = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 const KUT = 2500, SUST = 30000;
-const FAYLLAR = ["panel.html", "panel.webmanifest", "css/panel.css", "css/panel-taxta.css", "css/rasm.css", "js/rejim.js", "js/panel-matnlar.js", "js/til.js", "js/ombor.js", "js/birlash.js", "js/firebase-sozlama.js", "js/fon.js", "js/bulut.js", "js/rasm.js", "js/panel.js", "images/belgi.svg", "images/avatar.jpg"]
+const FAYLLAR = ["panel.html", "panel.webmanifest", "css/panel.css", "css/panel-taxta.css", "css/rasm.css", "js/namuna.js", "js/rejim.js", "js/panel-matnlar.js", "js/til.js", "js/ombor.js", "js/birlash.js", "js/firebase-sozlama.js", "js/fon.js", "js/bulut.js", "js/rasm.js", "js/panel.js", "images/belgi.svg", "images/avatar.jpg"]
   .map(f => new URL(f, self.location).href);
 
 self.addEventListener("install", e => {

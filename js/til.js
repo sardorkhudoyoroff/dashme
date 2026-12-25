@@ -2,8 +2,9 @@
    Matnlar MATNLAR da turadi: saytniki matnlar.js, panelniki panel-matnlar.js. Matn oddiy yozuv yoki funksiya bo‘ladi: ish_soni(3) → "3 ta ish".
    Tanlov kaliti skriptning data-kalit belgisidan olinadi, shuning uchun sayt bilan panelning tili bir-biriga bog‘liq emas. */
 const xotira = {
-  ol(kalit) { try { return localStorage.getItem(kalit); } catch { return null; } },
-  yoz(kalit, qiymat) { try { localStorage.setItem(kalit, qiymat); } catch { /* xotira yopiq bo‘lsa, sayt baribir ishlaydi */ } }
+  joy: () => (globalThis.NAMUNA ? sessionStorage : localStorage),   // namuna.js: panelning mehmonlar uchun namunasi
+  ol(kalit) { try { return xotira.joy().getItem(kalit); } catch { return null; } },
+  yoz(kalit, qiymat) { try { xotira.joy().setItem(kalit, qiymat); } catch { /* xotira yopiq bo‘lsa, sayt baribir ishlaydi */ } }
 };
 const TIL_KALIT = document.currentScript.dataset.kalit;
 let til = Object.hasOwn(MATNLAR, xotira.ol(TIL_KALIT) ?? "") ? xotira.ol(TIL_KALIT) : "uz";

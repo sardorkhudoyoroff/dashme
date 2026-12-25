@@ -11,7 +11,7 @@
 <meta property="og:description" content="Har kuni bir yurish oldinga.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://sardorkhudoyoroff.github.io/dashme/">
-<meta property="og:image" content="https://sardorkhudoyoroff.github.io/dashme/images/dashme.jpg?v=2">
+<meta property="og:image" content="https://sardorkhudoyoroff.github.io/dashme/images/dashme.jpg?v=3">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="800">
 <meta property="og:locale" content="uz_UZ">
@@ -39,6 +39,7 @@
     <symbol id="i-yopish" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-qalam" viewBox="0 0 24 24"><path d="m5 19 1-4.500L16.500 4a2.100 2.100 0 0 1 3 3L9 17.500z"/></symbol>
     <symbol id="i-sozla" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></symbol>
+    <symbol id="i-tarix" viewBox="0 0 24 24"><path d="M4 5v4.500h4.500M4.600 9.500A8 8 0 1 1 4 13M12 8v4.500l3 2"/></symbol>
     <symbol id="i-qaytar" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
 
     <symbol id="d-1" viewBox="0 0 45 45"><path d="M22.500 8.500a6 6 0 0 1 3.900 10.600h2.100v2.800h-2.900c.4 5.600 2.300 9 5.400 12.600H14c3.100-3.600 5-7 5.400-12.600h-2.900v-2.800h2.100a6 6 0 0 1 3.900-10.600z"/><rect x="11.500" y="35.500" width="22" height="4.500" rx="1.600"/></symbol>
@@ -68,6 +69,7 @@
       <a href="#shaxmat" data-i="m_shaxmat">Shaxmat</a>
       <a href="#kitoblar" data-i="m_kitob">Kitoblar</a>
       <a href="#yol" data-i="m_yol">Yo‘l</a>
+      <a href="#loyihalar" data-i="m_loyiha">Loyihalar</a>
       <a href="#aloqa" data-i="m_aloqa">Aloqa</a>
     </nav>
     <div class="menyu-ong">
@@ -91,7 +93,7 @@
   <section class="bosh" id="bosh">
     <div class="bosh-ichi">
       <h1><span class="ism-katta" data-i="ism">Sardor</span> <em class="familiya" data-i="familiya">Xudoyorov</em></h1>
-      <img class="bosh-rasm" src="images/portret.webp" width="990" height="1350" alt="Sardor Xudoyorov" fetchpriority="high">
+      <img class="bosh-rasm" src="images/portret.webp" width="990" height="1350" alt="Sardor Xudoyorov" decoding="sync" fetchpriority="high">
       <a class="nishon" href="#qiziqishlar" data-i-label="m_qiziqish" aria-label="Qiziqishlar">
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <defs><path id="halqa-yol" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
@@ -193,7 +195,7 @@
           <article hidden>
             <h3>IT</h3>
             <p data-i="q_it_i">Prompt engineering bilan boshladim. Hozircha ikkita loyiham bor: shu sayt va kundalik panelim.</p>
-            <a class="havola" href="#loyiha"><span data-i="q_it_h">Loyihalarni ko‘rish</span><svg class="ik"><use href="#i-oq"/></svg></a>
+            <a class="havola" href="#loyihalar"><span data-i="q_it_h">Loyihalarni ko‘rish</span><svg class="ik"><use href="#i-oq"/></svg></a>
             <svg class="surat-q" viewBox="0 0 320 150" aria-hidden="true"><path d="M0 140h320" class="ch"/><path class="q" d="M40 14h240v126H40z"/><path d="M56 44h208v80H56z"/><path class="t" d="m74 68 14 14-14 14M100 98h34"/><path d="M56 26h12v8H56zM74 26h12v8H74z"/></svg>
           </article>
           <article hidden>
@@ -279,15 +281,18 @@
   <section class="varaq qizil" id="kitoblar">
     <div class="qator">
       <h2 data-i="kt_sar_html">Javonimdagi <em>kitoblar</em></h2>
-      <p class="ost" data-i="kt_ost">Har bir kitobdan keyin bir jumla fikrimni yozib qo‘yaman.</p>
-      <button type="button" class="tugma tugma-chiziq kt-tahrir" data-egasi="kitob" aria-haspopup="dialog" hidden><svg class="ik" aria-hidden="true"><use href="#i-qalam"/></svg><span data-i="so_kitob">Kitoblarni tahrirlash</span></button>
+      <p class="ost" data-i="kt_ost">Kitob tugaydi, undan bitta fikr qoladi. O‘sha fikrni shu yerga yozib boraman.</p>
+      <div class="tugmalar kt-tugmalar">
+        <button type="button" class="tugma tugma-qora" id="kt-tarix-och" aria-haspopup="dialog"><svg class="ik" aria-hidden="true"><use href="#i-tarix"/></svg><span data-i="kt_tarix">Kitoblar tarixi</span></button>
+        <button type="button" class="tugma tugma-chiziq" data-egasi="kitob" aria-haspopup="dialog" hidden><svg class="ik" aria-hidden="true"><use href="#i-qalam"/></svg><span data-i="so_kitob">Kitoblarni tahrirlash</span></button>
+      </div>
       <ul class="javon" id="javon"></ul>
       <p class="ost" id="kt-yoq" data-i="kt_yoq" hidden></p>
-      <button type="button" class="tugma tugma-chiziq kt-yana" id="kt-yana" hidden></button>
+      <button type="button" class="tugma tugma-chiziq kt-yana" id="kt-yana" aria-haspopup="dialog" hidden></button>
     </div>
   </section>
 
-  <!-- 6-varaq, krem: yo‘l zinasi va loyihalar -->
+  <!-- 6-varaq, krem: yo‘l zinasi -->
   <section class="varaq krem" id="yol">
     <div class="qator">
       <div class="yol">
@@ -302,36 +307,71 @@
           <li><svg viewBox="0 0 45 45" aria-hidden="true"><use href="#d-5"/></svg><b data-i="y_4">Biznesmen</b><span data-i="y_4i">O‘z biznesimni qurish</span></li>
         </ol>
       </div>
-
-      <article class="loyiha" id="loyiha">
-        <img src="images/dashme.jpg" width="1280" height="800" loading="lazy" data-i-alt="l_rasm" alt="DashMe saytining bosh sahifasi">
-        <div class="loyiha-matn">
-          <h3>DashMe</h3>
-          <p data-i="l_1">Birinchi loyiham — hozir ko‘rib turgan saytingiz. Uch tilda ishlaydi, ichida shaxmat o‘yini, GitHub va Chess.com’dan jonli ma’lumot bor.</p>
-          <p class="mayda">HTML, CSS, JavaScript</p>
-          <a class="tugma tugma-qora" href="https://github.com/sardorkhudoyoroff/dashme" target="_blank" rel="noopener"><span data-i="l_kod">GitHub’da ko‘rish</span><svg class="ik"><use href="#i-tashqi"/></svg></a>
-          <div class="faollik">
-            <div class="kunlar" id="grafik"></div>
-            <p class="mayda" id="faollik-izoh" aria-live="polite">Yuklanmoqda…</p>
-          </div>
-        </div>
-      </article>
-
-      <article class="loyiha loyiha-teskari">
-        <img src="images/panel.jpg" width="1280" height="800" loading="lazy" data-i-alt="p_rasm" alt="DashMe panelining kompyuter va telefondagi ko‘rinishi">
-        <div class="loyiha-matn">
-          <h3>DashMe panel</h3>
-          <p data-i="p_1">Ikkinchi loyiham — o‘zim uchun kundalik panel. Vazifalar, odatlar va moliya bitta joyda, odat esa kun sayin shaxmat donasi bo‘lib o‘sadi.</p>
-          <p data-i="p_2">Telefon va kompyuterdagi yozuvlar birlashadi. Internetsiz ham ishlaydi, ilova bo‘lib o‘rnatiladi.</p>
-          <p class="mayda">HTML, CSS, JavaScript, Firebase</p>
-          <p class="mayda" data-i="p_izoh">Panel shaxsiy, shuning uchun rasmdagi yozuvlar namuna.</p>
-          <a class="tugma tugma-qora" href="https://github.com/sardorkhudoyoroff/dashme/blob/main/js/panel.js" target="_blank" rel="noopener"><span data-i="p_kod">Kodini ko‘rish</span><svg class="ik"><use href="#i-tashqi"/></svg></a>
-        </div>
-      </article>
     </div>
   </section>
 
-  <!-- 7-varaq, qizil: aloqa -->
+  <!-- 7-varaq, qora: loyihalar. Boshlangan tartibida raqamlangan, raqamni CSS o‘zi qo‘yadi. Har birida muammo, yechim, natija va mehmonning o‘zi sinab ko‘radigan narsa bor -->
+  <section class="varaq qora" id="loyihalar">
+    <div class="qator">
+      <h2 data-i="lo_sar_html">Loyihalarim: <em>ochib, sinab ko‘ring</em></h2>
+      <p class="ost" data-i="lo_ost">Boshlagan tartibim bilan. Har birida nima kerak edi, qanday hal bo‘ldi va oxirida nima chiqdi.</p>
+
+      <ol class="loyihalar" role="list">
+        <li>
+          <article class="loyiha loyiha-sayt" aria-labelledby="lo-sayt">
+            <div class="loyiha-nom">
+              <div class="loyiha-bosh"><h3 id="lo-sayt" data-i="l_nom">Profil sayti</h3></div>
+              <p data-i="l_qisqa">Kimligim, nima ish qilishim va nima o‘qiyotganim bitta joyda. Siz hozir shu saytning ichidasiz.</p>
+              <p class="mayda">HTML, CSS, JavaScript, Firebase</p>
+              <div class="tugmalar">
+                <a class="tugma tugma-qora" href="https://github.com/sardorkhudoyoroff/dashme" target="_blank" rel="noopener"><span data-i="lo_kod">Kodini ko‘rish</span><svg class="ik" aria-hidden="true"><use href="#i-tashqi"/></svg></a>
+              </div>
+            </div>
+            <img src="images/dashme.jpg" width="1280" height="800" decoding="sync" fetchpriority="low" data-i-alt="l_rasm" alt="Profil saytining bosh sahifasi">
+            <div class="loyiha-qism"><h4 data-i="lo_m">Muammo</h4><p data-i="l_m_html"><em>Hammasini aytadigan bitta havola kerak edi.</em> Ochgan odam kimligimni, nima qilishimni va nimaga qiziqishimni darrov bilsin. Yangi kitob yoki rasmni esa kodga tegmasdan, o‘zim qo‘ya olay.</p></div>
+            <div class="loyiha-qism"><h4 data-i="lo_y">Yechim</h4><p data-i="l_y_html"><em>Mehmon o‘qiydi, men tahrirlayman.</em> Sozlamalar saytning o‘zida, lekin faqat menga ochiladi: kitob, matn va rasmni shu yerdan almashtiraman. Chess.com’dagi reytingim esa o‘zi yangilanadi.</p></div>
+            <div class="loyiha-qism loyiha-natija">
+              <h4 data-i="lo_n">Natija</h4>
+              <ul>
+                <li><svg class="ik" aria-hidden="true"><use href="#i-tayyor"/></svg><span data-i="l_n1_html"><em>Uch tilda o‘qiladi.</em> O‘zbekcha, inglizcha va ruschasi bitta tugma bilan almashadi.</span></li>
+                <li><svg class="ik" aria-hidden="true"><use href="#i-tayyor"/></svg><span data-i="l_n2_html"><em>Ortiqcha narsa yuklanmaydi.</em> Mehmon uchun birorta ham tayyor kutubxona kerak emas.</span></li>
+                <li><svg class="ik" aria-hidden="true"><use href="#i-tayyor"/></svg><span data-i="l_n3_html"><em>Shaxmat qoidasi buzilmaydi.</em> Ikki tomon ikkitadan yurguncha 197 281 xil o‘yin chiqishi mumkin. Tugmani bosing, sayt hammasini sanab beradi.</span></li>
+              </ul>
+              <button type="button" class="tugma tugma-chiziq" id="lo-sana" data-i="lo_sana">Sanab ko‘rsin</button>
+              <p id="lo-javob" role="status"></p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="loyiha" aria-labelledby="lo-panel">
+            <div class="loyiha-nom">
+              <div class="loyiha-bosh"><h3 id="lo-panel">DashMe panel</h3></div>
+              <p data-i="p_qisqa">Ishlarim, odatlarim va pulim bitta oynada. Odatni 30 kun uzmasam, oddiy piyoda farzinga aylanadi.</p>
+              <p class="mayda">HTML, CSS, JavaScript, Firebase</p>
+              <div class="tugmalar">
+                <a class="tugma tugma-qora" href="panel.html?namuna" target="_blank" rel="noopener"><span data-i="p_och">Panelni sinab ko‘rish</span><svg class="ik" aria-hidden="true"><use href="#i-tashqi"/></svg></a>
+                <a class="tugma tugma-chiziq" href="https://github.com/sardorkhudoyoroff/dashme/blob/main/js/panel.js" target="_blank" rel="noopener" data-i="lo_kod">Kodini ko‘rish</a>
+              </div>
+              <p class="mayda" data-i="p_izoh">Namunadagi yozuvlar o‘ylab topilgan.</p>
+            </div>
+            <img src="images/panel.jpg" width="1280" height="800" decoding="sync" fetchpriority="low" data-i-alt="p_rasm" alt="DashMe panelining kompyuter va telefondagi ko‘rinishi">
+            <div class="loyiha-qism"><h4 data-i="lo_m">Muammo</h4><p data-i="p_m_html"><em>Uchta ilova emas, bitta panel kerak edi.</em> Ishlarim, odatlarim va xarajatlarim bir joyda tursin. Telefonda yozganim kompyuterda ham chiqsin, internet uzilsa, hech narsa yo‘qolmasin.</p></div>
+            <div class="loyiha-qism"><h4 data-i="lo_y">Yechim</h4><p data-i="p_y_html"><em>Yozuv avval qurilmada, keyin bulutda saqlanadi.</em> Shuning uchun internetsiz ham yozaveraman. Internet qaytgach, telefon bilan kompyuter birlashadi. Ikkalasida bir vaqtda yozsam ham, ikkala yozuv joyida qoladi.</p></div>
+            <div class="loyiha-qism loyiha-natija">
+              <h4 data-i="lo_n">Natija</h4>
+              <ul>
+                <li><svg class="ik" aria-hidden="true"><use href="#i-tayyor"/></svg><span data-i="p_n1_html"><em>Internetsiz ham ishlaydi.</em> Yozganim saqlanib turadi, keyin o‘zi yuboriladi.</span></li>
+                <li><svg class="ik" aria-hidden="true"><use href="#i-tayyor"/></svg><span data-i="p_n2_html"><em>Ilova bo‘lib o‘rnatiladi.</em> Telefonga ham, kompyuterga ham. Play Market kerak emas.</span></li>
+                <li><svg class="ik" aria-hidden="true"><use href="#i-tayyor"/></svg><span data-i="p_n3_html"><em>Yozuvlarim faqat menga ochiq.</em> Bazadagi yozuvlarni mening Google hisobimdan boshqa hech kim o‘qiy olmaydi.</span></li>
+              </ul>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 8-varaq, qizil: aloqa -->
   <section class="varaq qizil aloqa" id="aloqa">
     <div class="qator">
       <h2 data-i="a_sar_html">Keling, <em>gaplashamiz</em></h2>
@@ -363,6 +403,19 @@
   <p class="oxiri-ism" data-i="ism" aria-hidden="true">Sardor</p>
 </footer>
 
+<!-- Kitoblar tarixi: hamma o‘qiydi. Qo‘shish va tahrirlash tugmalari faqat sayt egasida chiqadi. Ro‘yxatni kitoblar.js chizadi -->
+<dialog class="yon-oyna kitob-tarix" id="kt-tarix" aria-labelledby="kt-tarix-sar">
+  <div class="oyna-bosh">
+    <h2 id="kt-tarix-sar" data-i="kt_tarix">Kitoblar tarixi</h2>
+    <button type="button" class="oyna-yop" id="kt-tarix-yop" data-i-label="yopish" aria-label="Yopish"><svg class="ik" aria-hidden="true"><use href="#i-yopish"/></svg></button>
+  </div>
+  <div class="oyna-tana">
+    <p id="kt-tarix-soni"></p>
+    <button type="button" class="tugma tugma-qizil" id="kt-qosh" data-egasi="kitob" data-shakl="oldin" data-i="kt_qosh" aria-haspopup="dialog" hidden>O‘qigan kitobimni qo‘shish</button>
+    <div id="kt-tarix-royxat"></div>
+  </div>
+</dialog>
+
 <p class="egasi-xabar" id="egasi-xabar" role="alert"></p>
 
 <script src="js/matnlar.js"></script>
@@ -373,9 +426,9 @@
 <script src="js/kitoblar.js"></script>
 <script src="js/ot.js"></script>
 <script src="js/suhbat.js"></script>
-<script src="js/github.js"></script>
 <script src="js/chesscom.js"></script>
 <script src="js/shaxmat-dvigatel.js"></script>
 <script src="js/shaxmat.js"></script>
+<script src="js/loyiha.js"></script>
 </body>
 </html>

@@ -11,7 +11,8 @@ const PROFIL = (function () {
     bosh: ["kasb", "kirish", "hozir"],
     haqimda: ["shior_html", "haq_1", "haq_2", "yosh", "k_til_izoh", "f_hozir_i", "f_maqsad_i"],
     ish: ["ish_joy", "i_vaqt", "i_1", "i_2"],
-    suhbat: ["j_kim", "j_maqsad", "j_til", "j_ish"]
+    suhbat: ["j_kim", "j_maqsad", "j_til", "j_ish"],
+    loyiha: ["l_qisqa", "l_m_html", "l_y_html", "l_n1_html", "l_n2_html", "l_n3_html", "p_qisqa", "p_m_html", "p_y_html", "p_n1_html", "p_n2_html", "p_n3_html"]
   };
   const UMUMIY = new Set(["yosh", "ish_joy"]);
   const TILLAR = Object.keys(MATNLAR), KALITLAR = Object.values(GURUHLAR).flat();
@@ -51,7 +52,7 @@ const PROFIL = (function () {
   let hozirgi = null, boshlandi = false;
   document.addEventListener("til", () => { boshlandi = true; }, { once: true });
 
-  // Sarlavhada *yulduzcha* orasidagi so‘z qizil bo‘ladi
+  // *Yulduzcha* orasidagi so‘z <em> bo‘ladi: saytda ajralib turadi
   const bezak = m => m.replace(/[&<>"]/g, x => `&#${x.charCodeAt(0)};`).replace(/\*([^*]+)\*/g, "<em>$1</em>");
   function matnQolla(m) {
     let ozgardi = false;
@@ -90,6 +91,7 @@ const PROFIL = (function () {
     const ha = egasimi();
     document.documentElement.classList.toggle("egasi", ha);
     for (const b of tugmalar) b.hidden = !ha;
+    document.dispatchEvent(new Event("egasi"));
   }
 
   const qosh = (nom, xos) => new Promise((ha, yoq) => {
@@ -104,12 +106,14 @@ const PROFIL = (function () {
     return SOZLAMA;
   })().catch(x => { yuklash = null; throw x; });
 
-  async function och(bolim) {
-    try { (await yukla()).och(bolim); } catch { xabar(t("so_xato")); }
+  /* shakl: { tur, id } bo‘lsa, sozlamalar o‘sha kitobning shakli bilan ochiladi */
+  async function och(bolim, shakl) {
+    try { (await yukla()).och(bolim, shakl); } catch { xabar(t("so_xato")); }
   }
   let xabarVaqti = 0;
   function xabar(m) {
     const p = document.getElementById("egasi-xabar");
+    (document.querySelector("dialog[open]") || document.body).append(p);   // ochiq oyna orqasida qolib ketmasin
     p.textContent = m;
     clearTimeout(xabarVaqti);
     xabarVaqti = setTimeout(() => { p.textContent = ""; }, 7000);
@@ -123,7 +127,7 @@ const PROFIL = (function () {
   }
 
   if (HUJJAT) {
-    for (const b of tugmalar) b.addEventListener("click", () => och(b.dataset.egasi));
+    for (const b of tugmalar) b.addEventListener("click", () => och(b.dataset.egasi, b.dataset.shakl && { tur: b.dataset.shakl }));
     egasi();
     addEventListener("hashchange", manzil);
     addEventListener("load", () => {
@@ -134,7 +138,7 @@ const PROFIL = (function () {
   }
 
   return {
-    HUJJAT, GURUHLAR, UMUMIY, TILLAR, ochib, egasi, egasimi, panelda,
+    HUJJAT, GURUHLAR, UMUMIY, TILLAR, ochib, egasi, egasimi, panelda, och,
     get hozir() { return hozirgi; },
     /* Matnning asli, tahrirlash uchun: <em> o‘rnida *yulduzcha* */
     asl(l, k) { const m = ASL[l][k]; return (typeof m === "function" ? m() : m).replace(/<\/?em>/g, "*"); },

@@ -1,7 +1,7 @@
 /* Menyu, nusxalash, jonli ma’lumot va mayda narsalar */
 const kamHarakat = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* Boshqa saytdan jonli ma’lumot oladi va muddat (30 daqiqa) davomida saqlaydi. U sayt rad etsa (GitHub soatiga 60 ta kalitsiz murojaat beradi),
+/* Boshqa saytdan jonli ma’lumot oladi va muddat (30 daqiqa) davomida saqlaydi. U sayt rad etsa yoki internet uzilsa,
    oxirgi saqlangan natija yaraydi. tanla — javobdan kerakli qismini ajratadi. */
 async function jonli(kalit, manzil, tanla, muddat = 30 * 60000) {
   let k = null;
@@ -41,15 +41,24 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape" && navigatsiya.classList.contains("ochiq")) { menyuniQoy(false); ochgich.focus(); }
 });
 
-/* Qaysi bo‘limdaligini menyuda ko‘rsatish */
+/* Qaysi bo‘limdaligini menyuda ko‘rsatish. Ikki bo‘lim chegarasida ham faqat bittasi, oxirgi kirgani belgilanadi */
+const ortada = new Set();
 const bolimKuzat = new IntersectionObserver(yozuvlar => {
-  for (const y of yozuvlar) {
-    const a = navigatsiya.querySelector(`a[href="#${y.target.id}"]`);
-    if (!a) continue;
-    if (y.isIntersecting) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  for (const y of yozuvlar) if (y.isIntersecting) ortada.add(y.target.id); else ortada.delete(y.target.id);
+  const hozirgi = [...ortada].at(-1);
+  if (!hozirgi) return;
+  for (const a of navigatsiya.querySelectorAll("a")) {
+    if (a.hash === `#${hozirgi}`) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
   }
 }, { rootMargin: "-45% 0px -54% 0px" });
 document.querySelectorAll("main > section[id]").forEach(s => bolimKuzat.observe(s));
+
+/* Yon oyna chetini bossa yopiladi. Matn belgilanayotib sichqoncha tashqarida qo‘yib yuborilsa, yopilib ketmaydi */
+function chetidanYop(oyna) {
+  let chetda = false;
+  oyna.addEventListener("pointerdown", e => { chetda = e.target === oyna && e.clientX < oyna.getBoundingClientRect().left; });
+  oyna.addEventListener("click", e => { if (chetda && e.target === oyna) oyna.close(); });
+}
 
 /* Manzillarni nusxalash */
 const nusxaXabar = document.getElementById("nusxa-xabar");

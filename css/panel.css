@@ -18,7 +18,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html[data-kutadi] body { visibility: hidden; }   /* boshqa til tanlangan: matnlar qo‘yilguncha (til.js) */
-html { scrollbar-color: #5a3a3e var(--qora); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { scrollbar-gutter: stable; scrollbar-color: #5a3a3e var(--qora); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: var(--siyoh); color: #fff; font: 400 1rem/1.5 var(--shrift); }
 h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
@@ -27,6 +27,7 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; border-radius: 0; }
 a { color: inherit; }
 [hidden] { display: none !important; }
+html[data-namuna] [data-ozim], html:not([data-namuna]) .namuna-tasma { display: none !important; }   /* namuna.js */
 :focus-visible { outline: 3px solid var(--matn, #fff); outline-offset: 2px; }
 ::selection { background: var(--qizil); color: #fff; }
 .sprayt { position: absolute; }
@@ -56,6 +57,10 @@ h3 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
 .tugmalar { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* ---------- Tepa ---------- */
+.namuna-tasma { order: -1; flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding: 4px 20px; border-radius: 20px; background: var(--toq); color: var(--toq-m); font-size: .9375rem; text-wrap: pretty; }
+.namuna-tasma p { padding-block: 6px; }
+.namuna-tasma a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+html[data-namuna] .tepa { flex-wrap: wrap; }
 .tepa { display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 10px var(--yon); background: var(--siyoh); }
 .belgi { width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 50%; overflow: hidden; background: var(--qizil-sahn); transition: box-shadow .15s; }
 .belgi img { display: block; width: 100%; height: 100%; }

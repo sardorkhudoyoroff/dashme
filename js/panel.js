@@ -5,6 +5,7 @@
   const BUGUN_CHEGARA = 5, HAFTA = 8, ODAT_CHEGARA = 8, TURKUM_CHEGARA = 12;
 
   let { malumot: m, holat: boshHolat } = OMBOR.ol();
+  if (globalThis.NAMUNA && boshHolat !== "bor") m = NAMUNA.yozuvlar();
   let bugun = kunK(), tanlanganKun = bugun, oySurish = 0, hammasi = false, tahrir = null;
 
   /* ---------- Yordamchilar ---------- */
@@ -456,6 +457,7 @@
   document.querySelectorAll('input[name="til"]').forEach(r => r.addEventListener("change", () => { xabarYashir(); tilniQoy(r.value); }));
   // Sahifada turgan matnlarni til.js qo‘yadi, kod chizadiganlari shu yerda qayta chiziladi
   document.addEventListener("til", () => {
+    if (globalThis.NAMUNA) NAMUNA.tarjima(m);
     document.querySelector(`input[name="til"][value="${til}"]`).checked = true;
     rejimChiz();
     ilovaChiz();
@@ -688,7 +690,7 @@
   document.querySelectorAll(".varaq").forEach(v => kuzat.observe(v));
 
   if (boshHolat === "yangi") OMBOR.yoz(m);   // odatlar id si o‘zgarmasligi uchun
-  navigator.storage?.persist?.().catch(() => {});
+  if (!globalThis.NAMUNA) navigator.storage?.persist?.().catch(() => {});
   tilniQoy(til);   // hamma qism tayyor: matnlar qo‘yiladi va panel chiziladi
   if (boshHolat === "buzilgan") {
     if (BULUT.holat() === "chiqqan") xabar(t("x_buzilgan"), false, 0);
@@ -703,5 +705,5 @@
     boshlangich: OMBOR.yangi().odatlar.map(o => o.nom)
   });
   if (!$("i-kir").hidden) BULUT.tayyorla();
-  if (location.protocol === "https:") navigator.serviceWorker?.register("sw.js").catch(() => {});   // internetsiz ham ochilishi uchun
+  if (location.protocol === "https:" && !globalThis.NAMUNA) navigator.serviceWorker?.register("sw.js").catch(() => {});   // internetsiz ham ochilishi uchun
 })();

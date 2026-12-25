@@ -24,6 +24,8 @@ const MATNLAR = (function () {
       bugun: "bugun", kecha: "kecha", som: "so‘m",
       nomlar: {},
 
+      n_matn: "Bu namuna, yozuvlar o‘ylab topilgan. Bemalol bosib ko‘ring: oynani yopsangiz, hammasi o‘chib ketadi.", n_qayt: "Saytga qaytish",
+      n_ishlar: ["Ingliz tilidan 20 ta so‘z", "Dars jadvalini yangilash", "Prompt yozish mashqi", "Kitobdan 15 bet", "Yangi loyiha rejasi", "Sport kiyimini yuvish"],
       yopish: "Yopish", ochirish: "O‘chirish", bekor: "Bekor qilish", qaytarish: "Qaytarish", sozlamalar: "Sozlamalar", bolimlar: "Bo‘limlar",
       ochir_l: nom => `O‘chirish: ${nom}`,
       bugungi_holat: "Bugungi holat", bugun_bajarildi: "bugun bajarildi",
@@ -125,6 +127,8 @@ const MATNLAR = (function () {
       bugun: "today", kecha: "yesterday", som: "UZS",
       nomlar: { "Til": "Language", "Kitob": "Reading", "Fitnes": "Fitness", "Shaxmat": "Chess", "Ovqat": "Food", "Yo‘l": "Transport", "O‘qish": "Study", "Sport": "Sport", "Maosh": "Salary", "Boshqa": "Other" },
 
+      n_matn: "This is a demo and the entries are made up. Try anything you like: it’s all gone when you close the tab.", n_qayt: "Back to the site",
+      n_ishlar: ["20 new English words", "Update the class timetable", "Practise writing prompts", "Read 15 pages", "Plan a new project", "Wash the gym clothes"],
       yopish: "Close", ochirish: "Delete", bekor: "Cancel", qaytarish: "Undo", sozlamalar: "Settings", bolimlar: "Sections",
       ochir_l: nom => `Delete: ${nom}`,
       bugungi_holat: "Today at a glance", bugun_bajarildi: "done today",
@@ -226,6 +230,8 @@ const MATNLAR = (function () {
       bugun: "сегодня", kecha: "вчера", som: "сум",
       nomlar: { "Til": "Язык", "Kitob": "Книга", "Fitnes": "Фитнес", "Shaxmat": "Шахматы", "Ovqat": "Еда", "Yo‘l": "Транспорт", "O‘qish": "Учёба", "Sport": "Спорт", "Maosh": "Зарплата", "Boshqa": "Другое" },
 
+      n_matn: "Это демо, записи вымышленные. Нажимайте что угодно: закроете вкладку, и всё исчезнет.", n_qayt: "Вернуться на сайт",
+      n_ishlar: ["20 английских слов", "Обновить расписание занятий", "Потренироваться писать промпты", "Прочитать 15 страниц", "План нового проекта", "Постирать спортивную форму"],
       yopish: "Закрыть", ochirish: "Удалить", bekor: "Отмена", qaytarish: "Вернуть", sozlamalar: "Настройки", bolimlar: "Разделы",
       ochir_l: nom => `Удалить: ${nom}`,
       bugungi_holat: "Сегодня вкратце", bugun_bajarildi: "сделано сегодня",
