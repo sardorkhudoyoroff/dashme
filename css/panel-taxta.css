@@ -42,9 +42,16 @@ h2, .varaq h2 { font: 600 1.5rem/44px var(--shrift); letter-spacing: -.01em; tex
 /* Ilova oynasida telefonning soat qatori yozuv ustiga tushmasin */
 .tepa { padding-top: max(10px, env(safe-area-inset-top)); }
 .sozlama-bosh { padding-top: max(14px, env(safe-area-inset-top)); }
-/* Sana katakda turgani uchun tepada kun holati asosiy yozuv bo‘ladi */
+/* Sana katakda turgani uchun tepada ism asosiy yozuv, ostida kun holati turadi */
 .tepa h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-#kun-holati { text-wrap: balance; font-weight: 600; font-size: 1.375rem; line-height: 1.25; letter-spacing: -.01em; color: var(--yozuv); }
+.tepa-matn { display: block; }
+.ism { position: relative; display: flex; align-items: center; gap: 8px; max-width: 100%; padding: 0; border: 0; background: none; font-weight: 700; font-size: 1.375rem; line-height: 1.25; letter-spacing: -.01em; text-align: left; }
+.ism::after { content: ""; position: absolute; inset: -10px -8px -6px; }   /* barmoq uchun kattaroq joy */
+.ism:focus-visible { outline-width: 2px; border-radius: 8px; }
+.ism span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ism .ik { width: 18px; height: 18px; color: var(--yozuv-2); }
+.ism:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+#kun-holati { text-wrap: balance; font-size: 1rem; line-height: 1.35; color: var(--yozuv-2); }
 .tepa .chiziqli { background: var(--toq); border-color: var(--toq); color: var(--toq-m); }
 .tepa .chiziqli:hover { background: var(--qizil-sahn); border-color: var(--qizil-sahn); color: #fff; }
 
@@ -153,6 +160,13 @@ h2, .varaq h2 { font: 600 1.5rem/44px var(--shrift); letter-spacing: -.01em; tex
 .oyna { width: min(420px, calc(100% - 32px)); padding: 28px; border: 0; border-radius: var(--r); background: var(--karta); color: var(--yozuv); }
 .oyna::backdrop { background: rgb(8 5 6 / .85); }
 .oyna p { margin: 10px 0 20px; color: var(--yozuv-2); }
+.ism-oyna label { display: block; margin-top: 14px; font-weight: 600; font-size: .9375rem; }
+.ism-oyna input { width: 100%; min-height: 50px; margin-top: 6px; padding: 0 16px; border: 2px solid transparent; border-radius: 16px; background: var(--maydon-k); }
+.ism-oyna input:focus-visible { outline: 0; border-color: var(--yozuv); }
+.ism-oyna .is-xato { margin: 6px 0 0; color: var(--otdi); font-weight: 600; font-size: .9375rem; }
+.is-xato:empty { display: none; }
+.ism-oyna .chiziqli { border-color: var(--hoshiya); }
+.ism-oyna .chiziqli:hover { background: var(--toq); border-color: var(--toq); color: var(--toq-m); }
 
 .sozlama-tana .b-kim { color: var(--yozuv); font-weight: 600; overflow-wrap: anywhere; }
 .b-kim:empty { display: none; }
@@ -193,7 +207,14 @@ h2, .varaq h2 { font: 600 1.5rem/44px var(--shrift); letter-spacing: -.01em; tex
   .kir-eslatma { margin: 0 10px 10px; padding-block: 16px; }
   .tepa { padding-inline: 12px; gap: 8px; }
   .belgi { width: 46px; height: 46px; }
-  #kun-holati { font-size: 1rem; }
+  /* Telefonda ism tugmalar orasida ikki qatorgacha sig‘adi, kun holati ostida butun qatorni oladi */
+  .tepa { flex-wrap: wrap; }
+  .tepa-matn { display: contents; }
+  .ism { flex: 1; min-width: 0; min-height: 44px; gap: 6px; font-size: 1.125rem; }
+  .ism::after { inset: 0; }
+  .ism span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
+  .ism .ik { width: 16px; height: 16px; }
+  #kun-holati { order: 1; flex: 1 0 100%; padding-inline: 4px; font-size: .9375rem; }
   .varaq { padding: 0; }
   #vazifalar { padding: 18px var(--yon); }
   .k { min-height: 164px; padding: 14px var(--yon); }

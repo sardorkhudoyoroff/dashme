@@ -110,6 +110,9 @@ const MATNLAR = (function () {
 
       rs_och: "Rasmni almashtirish", rs_sar: "Panel rasmi", rs_izoh: "Bu rasm faqat panelda ko‘rinadi.",
       rs_saytda: "Saytdagi rasmni almashtirish", rs_profil: "Profil sahifasini ochish", rs_almashdi: "Rasm almashtirildi.", rs_qaytdi: "Asl rasm qaytarildi.",
+      ism: "Sardor", familiya: "Xudoyorov",
+      is_och: "Ism va familiyani o‘zgartirish", is_sar: "Ism va familiya", is_ism: "Ism", is_familiya: "Familiya", is_izoh: "Faqat panelda ko‘rinadi, saytdagi ismingiz o‘zgarmaydi.",
+      is_saqla: "Saqlash", is_bosh: "Ismni yozing.", is_almashdi: "Ism va familiya o‘zgartirildi.",
 
       x_saqlanmadi: "Saqlab bo‘lmadi: brauzer xotirasi yopiq yoki to‘lgan. Nusxa olib qo‘ying.",
       x_yopiq: "Brauzer xotirasi yopiq: yozganlaringiz saqlanmaydi.",
@@ -213,6 +216,9 @@ const MATNLAR = (function () {
 
       rs_och: "Change the photo", rs_sar: "Panel photo", rs_izoh: "This photo is shown only in the panel.",
       rs_saytda: "Change the photo on the site", rs_profil: "Open the profile page", rs_almashdi: "Photo changed.", rs_qaytdi: "The original photo is back.",
+      ism: "Sardor", familiya: "Khudoyorov",
+      is_och: "Change the name", is_sar: "Your name", is_ism: "First name", is_familiya: "Last name", is_izoh: "Shown only in the panel. Your name on the site stays the same.",
+      is_saqla: "Save", is_bosh: "Enter your first name.", is_almashdi: "Name changed.",
 
       x_saqlanmadi: "Could not save: the browser storage is blocked or full. Make a backup.",
       x_yopiq: "The browser storage is blocked: what you write will not be saved.",
@@ -316,6 +322,9 @@ const MATNLAR = (function () {
 
       rs_och: "Сменить фото", rs_sar: "Фото панели", rs_izoh: "Это фото видно только в панели.",
       rs_saytda: "Сменить фото на сайте", rs_profil: "Открыть страницу профиля", rs_almashdi: "Фото изменено.", rs_qaytdi: "Исходное фото возвращено.",
+      ism: "Сардор", familiya: "Худоёров",
+      is_och: "Изменить имя и фамилию", is_sar: "Имя и фамилия", is_ism: "Имя", is_familiya: "Фамилия", is_izoh: "Видно только в панели. Имя на сайте не изменится.",
+      is_saqla: "Сохранить", is_bosh: "Введите имя.", is_almashdi: "Имя и фамилия изменены.",
 
       x_saqlanmadi: "Не удалось сохранить: память браузера закрыта или заполнена. Сделайте копию.",
       x_yopiq: "Память браузера закрыта: записи не сохранятся.",

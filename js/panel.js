@@ -405,7 +405,7 @@
   $("sozlama-och").addEventListener("click", sozlamaOch);
   $("sozlama-yop").addEventListener("click", () => soz.close());
   for (const d of [soz, tarix]) d.addEventListener("click", e => { if (e.target === d) d.close(); });   // chetini bossa yopiladi
-  for (const d of [soz, tarix, $("rasm")]) d.addEventListener("close", () => document.body.append($("xabar")));
+  for (const d of [soz, tarix, $("rasm"), $("ism-oyna")]) d.addEventListener("close", () => document.body.append($("xabar")));
   soz.addEventListener("close", () => { tiklanadigan = null; $("z-tasdiq").hidden = $("b-tasdiq").hidden = true; });
 
   function tahrirQator(qiymat, nom, saqlash, ochirish) {
@@ -630,7 +630,7 @@
   $("z-ha").addEventListener("click", () => {
     if (!tiklanadigan) return;
     const n = tiklanadigan;
-    n.rasm ??= m.rasm;   // eski nusxada rasm yo‘q: hozirgisi qoladi
+    for (const k of ["rasm", "ism", "familiya"]) n[k] ??= m[k];   // eski nusxada bular yo‘q: hozirgisi qoladi
     ozgartir(() => { m = n; }, t("z_tiklandi"));
     turkumChiz();
     soz.close();
@@ -638,6 +638,33 @@
 
   /* ---------- Panel rasmi ---------- */
   RASM.boshla(r => ozgartir(() => { m.rasm = r; }, t(r ? "rs_almashdi" : "rs_qaytdi")));
+
+  /* ---------- Ism va familiya ----------
+     O‘zgartirilmagan bo‘lsa, panel tilidagi yozilishi turadi. Qo‘lda yozilgani hamma tilda bir xil ko‘rinadi */
+  const ISM = ["ism", "familiya"], ismOyna = $("ism-oyna");
+  let ochilgandagi = {};
+  function ismChiz() {
+    const toliq = ISM.map(k => m[k] ?? t(k)).filter(Boolean).join(" ");
+    $("ism").textContent = toliq;
+    $("ism-och").title = t("is_och");
+    $("ism-och").setAttribute("aria-label", `${toliq}. ${t("is_och")}`);
+  }
+  $("ism-och").addEventListener("click", () => {
+    for (const k of ISM) $("is-" + k).value = ochilgandagi[k] = m[k] ?? t(k);
+    $("is-xato").textContent = "";
+    ismOyna.showModal();
+    $("is-ism").select();
+  });
+  $("is-bekor").addEventListener("click", () => ismOyna.close());
+  $("is-ism").addEventListener("input", () => { $("is-xato").textContent = ""; });
+  $("is-forma").addEventListener("submit", e => {
+    e.preventDefault();
+    const y = Object.fromEntries(ISM.map(k => [k, $("is-" + k).value.trim().replace(/\s+/g, " ")]));
+    if (!y.ism) { $("is-xato").textContent = t("is_bosh"); $("is-ism").focus(); return; }
+    ismOyna.close();
+    const yangi = ISM.filter(k => y[k] !== ochilgandagi[k]);   // tegilmagani yozilmaydi: uni boshqa qurilma o‘zgartirgan bo‘lishi mumkin
+    if (yangi.length) ozgartir(() => { for (const k of yangi) m[k] = y[k] === t(k) ? null : y[k]; }, t("is_almashdi"));
+  });
 
   /* ---------- Umumiy ---------- */
   function tepaChiz() {
@@ -664,7 +691,7 @@
     $("k-bajar").textContent = `${bajar}/${jami}`;
     $("korsat").style.setProperty("--bajar", jami ? (bajar / jami * 100).toFixed(1) : 0);
   }
-  function chiz() { RASM.korsat(m.rasm); tepaChiz(); korsatChiz(); vazifaChiz(); odatChiz(); turkumChiz(); moliyaChiz(); if (tarix.open) tarixChiz(); }
+  function chiz() { RASM.korsat(m.rasm); ismChiz(); tepaChiz(); korsatChiz(); vazifaChiz(); odatChiz(); turkumChiz(); moliyaChiz(); if (tarix.open) tarixChiz(); }
 
   // Panel tunda ochiq qolsa, yangi kun o‘zi boshlanadi
   let oxirgiDaqiqa = hozir();

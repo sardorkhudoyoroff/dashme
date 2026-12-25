@@ -7,7 +7,8 @@ const BIRLASH = (function () {
     odatlar: ["nom", "boshi"],
     pul: ["tur", "summa", "turkum", "kun"]
   };
-  const BOSH = { vazifalar: [], odatlar: [], pul: [], belgilar: {}, turkumlar: { chiqim: [], kirim: [] }, rasm: null, zaxira: null };
+  const YAKKA = ["rasm", "ism", "familiya", "zaxira"];   // bittadan turadigan maydonlar
+  const BOSH = { vazifalar: [], odatlar: [], pul: [], belgilar: {}, turkumlar: { chiqim: [], kirim: [] } };
   const A = "\u0001", TURKUM_CHEGARA = 12;
   const kalit = (...q) => q.join(A);
   const teng = (a, b) => a === b || (Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => x === b[i]));
@@ -19,8 +20,7 @@ const BIRLASH = (function () {
     for (const k in m.belgilar) for (const o of m.belgilar[k]) x.set(kalit("belgilar", k, o), true);
     for (const t of ["chiqim", "kirim"]) x.set(kalit("turkumlar", t), m.turkumlar[t]);
     x.set("odatTartib", m.odatlar.map(o => o.id));
-    x.set("rasm", m.rasm ?? null);
-    x.set("zaxira", m.zaxira ?? null);
+    for (const t of YAKKA) x.set(t, m[t] ?? null);
     return x;
   }
   function yig(x) {
@@ -40,7 +40,7 @@ const BIRLASH = (function () {
       vazifalar: royxat("vazifalar"), pul: royxat("pul"),
       odatlar: royxat("odatlar").sort((a, b) => (joy.get(a.id) ?? 1e9) - (joy.get(b.id) ?? 1e9)),
       belgilar: Object.fromEntries(Object.keys(q.belgilar).map(k => [k, Object.keys(q.belgilar[k])])),
-      turkumlar: { ...q.turkumlar }, rasm: x.get("rasm"), zaxira: x.get("zaxira")
+      turkumlar: { ...q.turkumlar }, ...Object.fromEntries(YAKKA.map(t => [t, x.get(t)]))
     });
   }
 
@@ -87,14 +87,14 @@ const BIRLASH = (function () {
     for (const t of ["vazifalar", "pul"]) { const bor = new Set(n[t].map(y => y.id)); n[t].push(...m[t].filter(y => !bor.has(y.id))); }
     for (const k in m.belgilar) n.belgilar[k] = [...new Set([...(n.belgilar[k] || []), ...m.belgilar[k].map(o => almash[o] || o)])];
     for (const t of ["chiqim", "kirim"]) n.turkumlar[t] = [...new Set([...n.turkumlar[t], ...m.turkumlar[t]])].slice(0, TURKUM_CHEGARA);
-    n.rasm ??= m.rasm;
+    for (const t of ["rasm", "ism", "familiya"]) n[t] ??= m[t];
     if ((m.zaxira || "") > (n.zaxira || "")) n.zaxira = m.zaxira;
     return yig(yoy(n));
   }
 
   /* ---------- Holat ↔ baza hujjatlari ----------
      Yozuvlar oylarga bo‘linadi: "2026-12" hujjatida o‘sha oyda yaratilgan vazifa va pul yozuvlari hamda odat belgilari,
-     "asos" hujjatida odatlar, turkumlar va panel rasmi turadi. Oy id dan olinadi, shuning uchun yozuv hech qachon boshqa hujjatga ko‘chmaydi. */
+     "asos" hujjatida odatlar, turkumlar, panel rasmi, ism va familiya turadi. Oy id dan olinadi, shuning uchun yozuv hech qachon boshqa hujjatga ko‘chmaydi. */
   function oyi(id) {
     const t = /^[0-9a-z]{12,14}$/.test(id) ? parseInt(id.slice(0, 8), 36) : 0;
     return t > 1.7e12 && t < 2.8e12 ? new Date(t).toISOString().slice(0, 7) : "boshqa";
@@ -119,8 +119,7 @@ const BIRLASH = (function () {
       for (const t of ["vazifalar", "odatlar", "pul", "belgilar"]) for (const [a, y] of obyekt(h[t])) for (const [f, v] of obyekt(y)) x.set(kalit(t, a, f), v);
       for (const [t, v] of obyekt(h.turkumlar)) x.set(kalit("turkumlar", t), v);
       if (Array.isArray(h.odatTartib)) x.set("odatTartib", h.odatTartib);
-      if ("rasm" in h) x.set("rasm", h.rasm);
-      if ("zaxira" in h) x.set("zaxira", h.zaxira);
+      for (const t of YAKKA) if (t in h) x.set(t, h[t]);
     }
     return yig(x);
   }

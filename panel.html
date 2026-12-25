@@ -34,6 +34,7 @@
     <symbol id="p-chap" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
     <symbol id="p-ong" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
     <symbol id="p-sozla" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></symbol>
+    <symbol id="p-qalam" viewBox="0 0 24 24"><path d="m4 20 1-4.500L16.300 4.200a2.100 2.100 0 0 1 3 3L8.500 19zM14 6.500l3 3"/></symbol>
     <symbol id="p-tarix" viewBox="0 0 24 24"><path d="M4 5v4.500h4.500M4.600 9.500A8 8 0 1 1 4 13M12 8v4.500l3 2"/></symbol>
     <symbol id="p-oy" viewBox="0 0 24 24"><path d="M20 14.300A8.300 8.300 0 0 1 9.700 4a8.300 8.300 0 1 0 10.300 10.300z"/></symbol>
     <symbol id="p-quyosh" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M18.700 5.300l-1.400 1.400M6.700 17.300l-1.400 1.400"/></symbol>
@@ -50,6 +51,7 @@
   <button type="button" class="belgi" id="rasm-och" aria-haspopup="dialog" data-i-label="rs_och" data-i-title="rs_och" aria-label="Rasmni almashtirish" title="Rasmni almashtirish"><img id="rasm-ich" width="320" height="320" alt=""></button>
   <div class="tepa-matn">
     <h1 id="sana">Bugun</h1>
+    <button type="button" class="ism" id="ism-och" aria-haspopup="dialog"><span id="ism"></span><svg class="ik" aria-hidden="true"><use href="#p-qalam"/></svg></button>
     <p id="kun-holati" aria-live="polite"></p>
   </div>
   <button type="button" class="ikonka rejim-tugma" id="rejim-tugma"><svg class="ik" aria-hidden="true"><use href="#p-oy"/></svg></button>
@@ -273,6 +275,22 @@
       </div>
     </section>
   </div>
+</dialog>
+
+<dialog class="oyna ism-oyna" id="ism-oyna" aria-labelledby="is-sar">
+  <form id="is-forma" novalidate>
+    <h2 id="is-sar" data-i="is_sar">Ism va familiya</h2>
+    <label for="is-ism" data-i="is_ism">Ism</label>
+    <input id="is-ism" type="text" maxlength="40" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="next" aria-describedby="is-xato">
+    <p class="is-xato" id="is-xato" role="alert"></p>
+    <label for="is-familiya" data-i="is_familiya">Familiya</label>
+    <input id="is-familiya" type="text" maxlength="40" autocomplete="family-name" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+    <p data-i="is_izoh">Faqat panelda ko‘rinadi, saytdagi ismingiz o‘zgarmaydi.</p>
+    <div class="tugmalar">
+      <button type="submit" class="tugma qizilli" data-i="is_saqla">Saqlash</button>
+      <button type="button" class="tugma chiziqli" id="is-bekor" data-i="bekor">Bekor qilish</button>
+    </div>
+  </form>
 </dialog>
 
 <dialog class="oyna" id="oyna" aria-labelledby="oyna-sar">
