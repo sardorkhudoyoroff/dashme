@@ -1,4 +1,4 @@
-/* Rasmni almashtirish oynasi: tepadagi doirada turgan surat uchun. Panel ham, sayt ham shuni ishlatadi, ko‘rinishi css/rasm.css da.
+/* Rasmni almashtirish oynasi: tepadagi doirada turgan surat uchun. Ko‘rinishi css/rasm.css da.
    Tanlangan rasm shu qurilmaning o‘zida qirqilib kichraytiriladi, asl fayl hech qayerga yuborilmaydi.
    Sahifada #rasm-och (tugma) va #rasm-ich (surat) bo‘lishi kerak, natijani qayerga saqlashni sahifaning o‘zi hal qiladi. */
 const RASM = (function () {
@@ -27,7 +27,6 @@ const RASM = (function () {
   };
   for (const k in MATN) Object.assign(MATNLAR[k], MATN[k]);
 
-  // Tugmalarda ikkala sahifaning sinfi ham turadi: qizilli va chiziqli panelniki, tugma-… saytniki
   document.body.insertAdjacentHTML("beforeend", `
 <dialog class="oyna rasm-oyna" id="rasm" aria-labelledby="rs-sar">
   <div class="rasm-bosh">
@@ -39,9 +38,9 @@ const RASM = (function () {
     <img class="rasm-doira" id="rs-hozir" width="320" height="320" data-i-alt="rs_hozir">
     <p data-i="rs_izoh"></p>
     <div class="tugmalar">
-      <label class="tugma qizilli tugma-qizil" for="rs-fayl" data-i="rs_tanla"></label>
+      <label class="tugma qizilli" for="rs-fayl" data-i="rs_tanla"></label>
       <input class="yashirin" type="file" id="rs-fayl" accept="image/*">
-      <button type="button" class="tugma chiziqli tugma-chiziq" id="rs-asl" data-i="rs_asl" hidden></button>
+      <button type="button" class="tugma chiziqli" id="rs-asl" data-i="rs_asl" hidden></button>
     </div>
     <a class="havola" id="rs-havola" hidden></a>
   </div>
@@ -50,8 +49,8 @@ const RASM = (function () {
     <p data-i="rs_sur"></p>
     <label class="rasm-yaqin"><span data-i="rs_yaqin"></span><input type="range" id="rs-yaqin" min="1" max="4" step="0.01" value="1"></label>
     <div class="tugmalar">
-      <button type="button" class="tugma qizilli tugma-qizil" id="rs-saqla" data-i="rs_saqla"></button>
-      <button type="button" class="tugma chiziqli tugma-chiziq" id="rs-bekor" data-i="rs_bekor"></button>
+      <button type="button" class="tugma qizilli" id="rs-saqla" data-i="rs_saqla"></button>
+      <button type="button" class="tugma chiziqli" id="rs-bekor" data-i="rs_bekor"></button>
     </div>
   </div>
 </dialog>`);

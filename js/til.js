@@ -1,6 +1,6 @@
-/* Til: matnlarni sahifaga qo‘yadi, tanlangan tilni shu brauzerda saqlaydi. Sayt ham, panel ham shuni ishlatadi.
-   Matnlar MATNLAR da turadi: saytniki matnlar.js, panelniki panel-matnlar.js. Matn oddiy yozuv yoki funksiya bo‘ladi: ish_soni(3) → "3 ta ish".
-   Tanlov kaliti skriptning data-kalit belgisidan olinadi, shuning uchun sayt bilan panelning tili bir-biriga bog‘liq emas. */
+/* Til: matnlarni sahifaga qo‘yadi, tanlangan tilni shu brauzerda saqlaydi.
+   Matnlar MATNLAR da turadi: panel-matnlar.js. Matn oddiy yozuv yoki funksiya bo‘ladi: ish_soni(3) → "3 ta ish".
+   Tanlov kaliti skriptning data-kalit belgisidan olinadi, shuning uchun profil sayti bilan panelning tili bir-biriga bog‘liq emas. */
 const xotira = {
   joy: () => (globalThis.NAMUNA ? sessionStorage : localStorage),   // namuna.js: panelning mehmonlar uchun namunasi
   ol(kalit) { try { return xotira.joy().getItem(kalit); } catch { return null; } },

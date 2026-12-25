@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   const { kunK } = OMBOR;
   const BUGUN_CHEGARA = 5, HAFTA = 8, ODAT_CHEGARA = 8, TURKUM_CHEGARA = 12;
+  const PROFIL_SAYTI = "https://sardorkhudoyoroff.github.io/profil_sayt/";   // alohida loyiha, o‘z reposi bor
 
   let { malumot: m, holat: boshHolat } = OMBOR.ol();
   if (globalThis.NAMUNA && boshHolat !== "bor") m = NAMUNA.yozuvlar();
@@ -537,7 +538,7 @@
     $("sozlama-och").dataset.bulut = h;
     $("sozlama-och").title = h === "xato" ? t("b_nuqta_xato") : h === "tarmoqsiz" ? t("b_nuqta_tarmoqsiz") : "";
     $("z-izoh").textContent = t(h === "chiqqan" ? "z_izoh_yolgiz" : "z_izoh");
-    if (h === "chiqqan") RASM.havola("index.html", "rs_profil"); else RASM.havola("index.html#rasm", "rs_saytda");   // saytdagi rasmni faqat egasi almashtiradi: profil.js
+    if (h === "chiqqan") RASM.havola(PROFIL_SAYTI, "rs_profil"); else RASM.havola(`${PROFIL_SAYTI}#rasm`, "rs_saytda");   // saytdagi rasmni faqat egasi almashtiradi
     if (kirmoqda && h !== "chiqqan") clearTimeout(kirishVaqt);
     if (kirmoqda && h === "tayyor") { kirmoqda = 0; xabar(t("b_birlashdi")); }
     if (bulutHolat !== h) { bulutHolat = h; tepaChiz(); }

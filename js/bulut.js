@@ -1,7 +1,7 @@
 /* Bulut: Google bilan kirish va Firestore bazasi. Yozuvlarni birlashtirish mantig‘i birlash.js da.
    Kirilmagan bo‘lsa, Firebase umuman yuklanmaydi va panel faqat shu brauzerda ishlaydi. */
 const BULUT = (function () {
-  const BELGI = "panel-bulut";   // sayt ham shunga qarab egasini taniydi: profil.js
+  const BELGI = "panel-bulut";   // profil sayti ham shunga qarab egasini taniydi (u boshqa repo, lekin domeni bir xil)
   const bor = !!FIREBASE_SOZLAMA && !globalThis.NAMUNA;   // namuna bazaga ulanmaydi: namuna.js
   let panel = null, fb = null, yuklash = null;
   let kim = null, dvigatel = null, tinglovchi = null;

@@ -1,4 +1,4 @@
-/* Rasmni almashtirish oynasi (js/rasm.js). Panelda ranglar uning kunduzgi yoki tungi rejimidan olinadi, saytda verguldan keyingisi ishlaydi. */
+/* Rasmni almashtirish oynasi (js/rasm.js). Ranglar kunduzgi yoki tungi rejimdan olinadi. */
 .rasm-oyna { width: min(380px, calc(100% - 32px)); padding: 14px 22px 22px; border: 0; border-radius: var(--r, 28px); background: var(--karta, #fdf7ec); color: var(--yozuv, #14070a); --matn: var(--yozuv, #14070a); font: 400 1rem/1.5 var(--shrift); text-align: center; }
 .rasm-oyna::backdrop { background: rgb(8 5 6 / .85); }
 .rasm-bosh { display: flex; align-items: center; justify-content: space-between; margin-right: -8px; }
