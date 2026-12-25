@@ -210,8 +210,9 @@
 
   /* ---------- Odatlar ---------- */
   const belgilangan = (k, oid) => !!m.belgilar[k]?.includes(oid);
+  // Taxtada tanlangan kungacha sanaladi, undan keyingi kunlar qo‘shilmaydi: shunda bitta belgi sonni doim bittaga o‘zgartiradi
   function ketmaKet(oid) {
-    let k = belgilangan(bugun, oid) ? bugun : surilgan(bugun, -1), n = 0;
+    let k = belgilangan(tanlanganKun, oid) ? tanlanganKun : surilgan(tanlanganKun, -1), n = 0;
     while (belgilangan(k, oid)) { n++; k = surilgan(k, -1); }
     return n;
   }

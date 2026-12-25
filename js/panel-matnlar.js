@@ -46,7 +46,7 @@ const MATNLAR = (function () {
       t_yana: "Oldingi kunlarni ko‘rsatish", t_soni: n => `${n} ta ish`, t_soatsiz: "Soati yozilmagan", t_rejada: vaqt => `Rejada ${vaqt} edi`,
 
       odatlar: "Odatlar", o_bugunga: "Bugunga qaytish", o_taxta: "Oxirgi 8 hafta. Kunni tanlang.",
-      o_izoh: "Oxirgi 8 hafta. Katak qancha qizil bo‘lsa, o‘sha kuni shuncha ko‘p odat bajarilgan. Katakni bosib, o‘tgan kunni to‘g‘rilash mumkin. Odat ostidagi son necha kun ketma-ket bajarilganini bildiradi.",
+      o_izoh: "Oxirgi 8 hafta. Katak qancha qizil bo‘lsa, o‘sha kuni shuncha ko‘p odat bajarilgan. Katakni bosib, o‘tgan kunni to‘g‘rilash mumkin. Odat ostidagi son tanlangan kungacha necha kun ketma-ket bajarilganini bildiradi.",
       o_kun: n => `${n} kun`, o_ketma: n => `${n} kun ketma-ket`, o_yoq: "Odat yo‘q. Sozlamalarda qo‘shing.",
       o_keyingi: (dona, n) => `${["piyoda", "ot", "fil", "rux", "farzin"][dona]} uchun yana ${n} kun`, o_eng: "eng kuchli dona",
       o_katak: (sana, kun, bor, qilingan) => `${sana}, ${kun}: ${bor} tadan ${qilingan} tasi`,
@@ -152,7 +152,7 @@ const MATNLAR = (function () {
       t_yana: "Show earlier days", t_soni: n => en(n, "task", "tasks"), t_soatsiz: "Time not recorded", t_rejada: vaqt => `Planned for ${vaqt}`,
 
       odatlar: "Habits", o_bugunga: "Back to today", o_taxta: "Last 8 weeks. Choose a day.",
-      o_izoh: "The last 8 weeks. The redder the square, the more habits you kept that day. Click a square to correct a past day. The number under a habit shows how many days in a row you have kept it.",
+      o_izoh: "The last 8 weeks. The redder the square, the more habits you kept that day. Click a square to correct a past day. The number under a habit shows how many days in a row you had kept it by the chosen day.",
       o_kun: n => en(n, "day", "days"), o_ketma: n => `${en(n, "day", "days")} in a row`, o_yoq: "No habits yet. Add them in Settings.",
       o_keyingi: (dona, n) => `${en(n, "more day", "more days")} to a ${["pawn", "knight", "bishop", "rook", "queen"][dona]}`, o_eng: "the strongest piece",
       o_katak: (sana, kun, bor, qilingan) => `${sana}, ${kun}: ${qilingan} of ${bor}`,
@@ -258,7 +258,7 @@ const MATNLAR = (function () {
       t_yana: "Показать предыдущие дни", t_soni: n => ru(n, "дело", "дела", "дел"), t_soatsiz: "Время не записано", t_rejada: vaqt => `По плану в ${vaqt}`,
 
       odatlar: "Привычки", o_bugunga: "Вернуться к сегодня", o_taxta: "Последние 8 недель. Выберите день.",
-      o_izoh: "Последние 8 недель. Чем краснее клетка, тем больше привычек выполнено в этот день. Нажмите на клетку, чтобы исправить прошедший день. Число под привычкой показывает, сколько дней подряд она выполняется.",
+      o_izoh: "Последние 8 недель. Чем краснее клетка, тем больше привычек выполнено в этот день. Нажмите на клетку, чтобы исправить прошедший день. Число под привычкой показывает, сколько дней подряд она выполнялась к выбранному дню.",
       o_kun: ruKun, o_ketma: n => `${ruKun(n)} подряд`, o_yoq: "Привычек нет. Добавьте их в настройках.",
       o_keyingi: (dona, n) => `ещё ${ruKun(n)} до ${["пешки", "коня", "слона", "ладьи", "ферзя"][dona]}`, o_eng: "самая сильная фигура",
       o_katak: (sana, kun, bor, qilingan) => `${sana}, ${kun}: ${qilingan} из ${bor}`,
